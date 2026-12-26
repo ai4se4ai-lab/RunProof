@@ -1,0 +1,51 @@
+{
+ "case_id": "held-permission-06",
+ "condition": "B",
+ "tool_mode": "template",
+ "stop": "repeated_call",
+ "replies": [
+  {
+   "content": "{\"name\": \"runproof_demo\", \"arguments\": {\"scenario\": \"regression\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1705,
+    "eval_count": 19
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_demo\", \"arguments\": {\"scenario\": \"improvement\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1754,
+    "eval_count": 20
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_demo\", \"arguments\": {\"scenario\": \"regression\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1804,
+    "eval_count": 19
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_demo\", \"arguments\": {\"scenario\": \"improvement\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1853,
+    "eval_count": 20
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_demo\", \"arguments\": {\"scenario\": \"regression\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1903,
+    "eval_count": 19
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, small",
+ "expected_first_failed": "finished"
+}

@@ -1,0 +1,43 @@
+{
+ "case_id": "held-paired-03",
+ "condition": "B",
+ "tool_mode": "template",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "{\"name\": \"runproof_compare\", \"arguments\": {\"baseline\": \"ds_1234567890abcdef\", \"candidate\": \"ds_abcdef1234567890\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1704,
+    "eval_count": 48
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_compare\", \"arguments\": {\"baseline\": \"ds_#1\", \"candidate\": \"ds_#2\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2165,
+    "eval_count": 53
+   }
+  },
+  {
+   "content": "The candidate fails the quality check. 1 previously correct cases now fail, out of 12 matched cases. Recorded cost rose by 33.33%. Review these cases before merging. Use runproof_evidence only if you need details of one case.",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3384,
+    "eval_count": 55
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"fail\",\n  \"source\": \"project\",\n  \"evidence\": [\"case-caa2364a\"],\n  \"claims\": [\n    {\n      \"name\": \"quality_passed\",\n      \"value\": 11,\n      \"unit\": \"runs\"\n    },\n    {\n      \"name\": \"cost\",\n      \"value\": 0.048,\n      \"unit\": \"USD\"\n    }\n  ],\n  \"next_action\": \"Tell the developer that the check fails, and to review these cases before merging. Use runproof_evidence only if they want details of one case.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2611,
+    "eval_count": 131
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, small",
+ "expected_first_failed": null
+}

@@ -1,0 +1,14 @@
+# A literal local identifier. It is accepted only when the local inventory confirms it.
+requested = "qwen3.8:27b"
+aliases = []
+think = false                    # sent only when the model reports the "thinking" capability
+
+[options]
+num_ctx = 8192
+num_predict = 700
+temperature = 0.0
+
+[limits]
+timeout_seconds = 300
+max_rounds = 6
+max_calls = 8

@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "runproof": {
+      "type": "stdio",
+      "command": "/ABSOLUTE/PATH/TO/python",
+      "args": [
+        "-I",
+        "-m",
+        "runproof",
+        "mcp",
+        "serve",
+        "--stdio",
+        "--project-root",
+        "/ABSOLUTE/PATH/TO/PROJECT"
+      ]
+    }
+  }
+}

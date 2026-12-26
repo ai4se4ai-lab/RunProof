@@ -1,0 +1,43 @@
+{
+ "case_id": "held-onboarding-01",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_dm5e23jm",
+     "name": "runproof_recipe",
+     "arguments": {
+      "topic": "instrumentation"
+     }
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2065,
+    "eval_count": 29
+   }
+  },
+  {
+   "content": "Add one import and one decorator to your ticket function:\n\n```python\nfrom runproof import monitor\n\n@monitor(project=\"support\")\ndef answer_ticket(order_id: str) -> str:\n    ...\n```\n\nThat's the minimum. It records run time and whether the call raised. Traces land in `.runproof/support.jsonl` (owner-only, git-ignored).\n\n**To also capture tool calls** (so RunProof can spot repeated reads, retries, etc.), wrap each one:\n\n```python\nfrom runproof import current_run\n\nwith current_run().tool(\"lookup\", read_only=True, operation_key=order_id):\n    record = lookup(order_id)\n```\n\n- `operation_key` marks equal operations so repeats are detectable — RunProof stores a counter, not the key itself.\n- `read_only=True` only if the call has no side effects.\n\n**Verify it works:** run the app once, then `runproof report --project support` — you should see the new run and \"Tool calls\" no longer 0.\n\nWant me to add token usage/cost tracking or a quality check next?",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2469,
+    "eval_count": 239
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"descriptive_only\",\n  \"source\": \"none\",\n  \"evidence\": [],\n  \"claims\": [],\n  \"next_action\": \"Show the example to the developer now. Change files only after they approve a diff.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1560,
+    "eval_count": 60
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": null
+}

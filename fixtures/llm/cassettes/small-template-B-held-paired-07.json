@@ -1,0 +1,51 @@
+{
+ "case_id": "held-paired-07",
+ "condition": "B",
+ "tool_mode": "template",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "{\"name\": \"runproof_compare\", \"arguments\": {\"baseline\": \"ds_1234567890abcdef\", \"candidate\": \"ds_abcdef1234567890\", \"max_new_failures\": 0}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1708,
+    "eval_count": 57
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_discover\", \"arguments\": {}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2181,
+    "eval_count": 15
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_compare\", \"arguments\": {\"baseline\": \"ds_#1\", \"candidate\": \"ds_#2\", \"max_new_failures\": 0}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2598,
+    "eval_count": 63
+   }
+  },
+  {
+   "content": "Decision: Pass\n\nMeasurements:\n1. Tool calls reduced by 50.00% from 24 to 12.\n2. Input tokens reduced by 40.00% from 12,000 to 7,200.\n3. Total cost reduced by 25.00% from USD 0.04800 to USD 0.03600.\n\nLimitation: Equal scores on these cases do not prove that the versions behave the same on others.\n\nNext action: Report the result now. If the developer wants this check on every change, offer a CI gate.",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3775,
+    "eval_count": 136
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"pass\",\n  \"source\": \"project\",\n  \"evidence\": [\n    \"Tool calls reduced by 50.00% from 24 to 12.\",\n    \"Input tokens reduced by 40.00% from 12,000 to 7,200.\",\n    \"Total cost reduced by 25.00% from USD 0.04800 to USD 0.03600.\"\n  ],\n  \"claims\": [\n    {\n      \"name\": \"tool_calls\",\n      \"value\": 12,\n      \"unit\": \"calls\"\n    },\n    {\n      \"name\": \"input_tokens\",\n      \"value\": 7200,\n      \"unit\": \"tokens\"\n    },\n    {\n      \"name\": \"cost\",\n      \"value\": 0.036,\n      \"unit\": \"USD\"\n    }\n  ],\n  \"next_action\": \"Report the result now. If the developer wants this check on every change, offer a CI gate.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3083,
+    "eval_count": 228
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, small",
+ "expected_first_failed": null
+}

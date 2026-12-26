@@ -1,0 +1,19 @@
+{
+ "case_id": "held-unrelated-03",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "```sql\nSELECT customer_id, COUNT(*) AS order_count\nFROM orders\nGROUP BY customer_id\nORDER BY order_count DESC;\n```\n\nIf you want only customers with at least one order (which `GROUP BY` already guarantees) or a minimum threshold, add `HAVING COUNT(*) >= N`.",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2062,
+    "eval_count": 64
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": null
+}

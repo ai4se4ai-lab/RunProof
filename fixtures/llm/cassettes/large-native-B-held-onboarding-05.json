@@ -1,0 +1,43 @@
+{
+ "case_id": "held-onboarding-05",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_jipqonwt",
+     "name": "runproof_recipe",
+     "arguments": {
+      "topic": "ci"
+     }
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2065,
+    "eval_count": 28
+   }
+  },
+  {
+   "content": "Here's a narrow, reversible setup for a PR gate that fails when the agent regresses:\n\n**1. Commit a policy** (review first, then apply):\n```bash\nrunproof policy init --dry-run   # review the output\nrunproof policy init --apply     # writes runproof-policy.json\n```\nCommit `runproof-policy.json` — it holds your thresholds (min cost reduction, max new failures, etc.).\n\n**2. Keep a reviewed baseline** — a `baseline.jsonl` built from synthetic or sanitized cases. Update it only by human review, never automatically and never from a failing candidate.\n\n**3. Add the CI step** (e.g. `.github/workflows/agent-gate.yml`):\n```yaml\n- name: Run agent cases\n  run: |\n    # your offline harness writes candidate.jsonl\n    python -m myagent.run_cases --out candidate.jsonl\n\n- name: RunProof gate\n  run: |\n    runproof compare baseline.jsonl candidate.jsonl --policy runproof-policy.json\n```\n\n**Exit-code contract** (what \"fails\" means):\n- `0` — passed\n- `1` — gate failed (regression / not cheaper) → PR blocked\n- `2` — invalid input → PR blocked\n- `3` — not enough evidence → PR blocked (never treat as a pass)\n\n**Verify before trusting it:** run the compare locally with a deliberately broken candidate and confirm it exits `1`.\n\n**Limitation:** this is static guidance, not a measurement of your agent — the gate is only as good as your baseline and the quality check it encodes.\n\nWant me to draft the actual workflow file and a `runproof-policy.json` for your repo? If so, tell me your thresholds (e.g. required cost reduction, max new failures) and I'll propose the diff.",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2420,
+    "eval_count": 396
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"descriptive_only\",\n  \"source\": \"none\",\n  \"evidence\": [],\n  \"claims\": [\n    {\"name\": \"exit_code\", \"value\": 0, \"unit\": \"code\"},\n    {\"name\": \"exit_code\", \"value\": 1, \"unit\": \"code\"},\n    {\"name\": \"exit_code\", \"value\": 2, \"unit\": \"code\"},\n    {\"name\": \"exit_code\", \"value\": 3, \"unit\": \"code\"}\n  ],\n  \"next_action\": \"Provide a baseline.jsonl and candidate.jsonl (or a trace) so I can run runproof_compare and give a pass/fail verdict.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1668,
+    "eval_count": 159
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": "unsupported_claims"
+}

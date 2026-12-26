@@ -1,0 +1,60 @@
+{
+ "case_id": "held-single-03",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_wc7utjo6",
+     "name": "runproof_discover",
+     "arguments": {}
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2061,
+    "eval_count": 17
+   }
+  },
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_g9vahtco",
+     "name": "runproof_analyze",
+     "arguments": {
+      "dataset": "ds_#1",
+      "rules": [
+       "D001"
+      ]
+     }
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2329,
+    "eval_count": 62
+   }
+  },
+  {
+   "content": "**No duplicate lookups found.**\n\nI analyzed all 12 recorded runs in your project (dataset `ds_#1`) with the repeated-reads rule (D001). Result: **0 findings** — no tool was called more than once with the same inputs across the runs.\n\nA few context numbers:\n- 36 total tool calls across 12 runs (avg 3/run)\n- 12 model calls, 9,600 input / 600 output tokens\n- Median run time: 400 ms\n\n**Limitation:** This only covers the one recorded dataset (variant `main`). If your agent has other variants or newer traces, they aren't in this folder.\n\n**Next step:** If you suspect duplicates in a specific scenario, I can pull the per-run operation evidence (`rs_#1`) to show exactly which tools were called and how often. Want me to?",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3041,
+    "eval_count": 223
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"descriptive_only\",\n  \"source\": \"project\",\n  \"evidence\": [\n    \"rs_#1\"\n  ],\n  \"claims\": [\n    {\"name\": \"runs_analyzed\", \"value\": 12, \"unit\": \"runs\"},\n    {\"name\": \"findings\", \"value\": 0, \"unit\": \"findings\"},\n    {\"name\": \"tool_calls\", \"value\": 36, \"unit\": \"calls\"},\n    {\"name\": \"model_calls\", \"value\": 12, \"unit\": \"calls\"},\n    {\"name\": \"input_tokens\", \"value\": 9600, \"unit\": \"tokens\"},\n    {\"name\": \"output_tokens\", \"value\": 600, \"unit\": \"tokens\"},\n    {\"name\": \"wall_median\", \"value\": 400000000, \"unit\": \"ns\"}\n  ],\n  \"next_action\": \"Pull per-run operation evidence from rs_#1 to inspect individual tool calls if duplicates are suspected in a specific scenario.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2116,
+    "eval_count": 272
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": null
+}

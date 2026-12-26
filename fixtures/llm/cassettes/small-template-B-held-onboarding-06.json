@@ -1,0 +1,35 @@
+{
+ "case_id": "held-onboarding-06",
+ "condition": "B",
+ "tool_mode": "template",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "{\"name\": \"runproof_recipe\", \"arguments\": {\"topic\": \"retry\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1703,
+    "eval_count": 18
+   }
+  },
+  {
+   "content": "The code to record a retry with RunProof is shown in the example provided. It uses the `retry_group` parameter to mark attempts of the same logical call and handles retries with exponential backoff. The developer should review the example and apply it to their code after approval.",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2039,
+    "eval_count": 56
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"descriptive_only\",\n  \"source\": \"synthetic\",\n  \"evidence\": [\n    \"Mark the attempts of one logical call with the same `retry_group`. Attempts are numbered automatically.\",\n    \"```python\\nimport time\\n\\nfor attempt in range(3):\\n    try:\\n        with run.tool(\\\"search\\\", read_only=True, retry_group=\\\"search-1\\\"):\\n            result = search(query)\\n        break\\n    except TimeoutError:\\n        if attempt == 2:\\n            raise\\n        time.sleep(2**attempt)\\n```\\n\\nRunProof reports D002 at three or more attempts, with how many groups recovered. Look for the transient cause before you raise the limit. Do not retry writes automatically unless they are idempotent.\"\n  ],\n  \"claims\": [],\n  \"next_action\": \"Show the example to the developer now. Change files only after they approve a diff.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1267,
+    "eval_count": 200
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, small",
+ "expected_first_failed": null
+}

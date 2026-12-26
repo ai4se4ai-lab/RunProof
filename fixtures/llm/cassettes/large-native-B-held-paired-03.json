@@ -1,0 +1,58 @@
+{
+ "case_id": "held-paired-03",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_9xr2i2hx",
+     "name": "runproof_discover",
+     "arguments": {}
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2061,
+    "eval_count": 17
+   }
+  },
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_c4n9jx5j",
+     "name": "runproof_compare",
+     "arguments": {
+      "baseline": "ds_#1",
+      "candidate": "ds_#2"
+     }
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2480,
+    "eval_count": 70
+   }
+  },
+  {
+   "content": "**No — the candidate is worse, not better.** The check fails.\n\nKey measurements (12 matched cases):\n- **Correct answers: 12 → 11** — one previously correct case now fails (`case-caa2364a`)\n- **Cost: $0.036 → $0.048** — 33.3% more expensive\n- **Input tokens: 7,200 → 12,000** — 66.7% more (tool calls doubled, 12 → 24)\n\nSo the candidate is both less correct and more expensive.\n\n**Limitation:** equal scores on these 12 cases don't prove behavior on other cases; run times are single-machine observations and not used in the decision.\n\n**Next action:** review the regressed case before merging. Want me to pull the recorded operations behind `case-caa2364a` to see what changed?",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3713,
+    "eval_count": 208
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"fail\",\n  \"source\": \"project\",\n  \"evidence\": [\"case-caa2364a\"],\n  \"claims\": [\n    {\"name\": \"quality_passed\", \"value\": 12, \"unit\": \"runs\"},\n    {\"name\": \"quality_passed\", \"value\": 11, \"unit\": \"runs\"},\n    {\"name\": \"cost\", \"value\": 0.036, \"unit\": \"USD\"},\n    {\"name\": \"cost\", \"value\": 0.048, \"unit\": \"USD\"},\n    {\"name\": \"cost_delta\", \"value\": 0.012, \"unit\": \"USD\"},\n    {\"name\": \"cost_reduction_percent\", \"value\": 33.33, \"unit\": \"percent\"},\n    {\"name\": \"input_tokens\", \"value\": 7200, \"unit\": \"tokens\"},\n    {\"name\": \"input_tokens\", \"value\": 12000, \"unit\": \"tokens\"},\n    {\"name\": \"input_tokens_delta\", \"value\": 4800, \"unit\": \"tokens\"},\n    {\"name\": \"input_tokens_reduction_percent\", \"value\": 66.67, \"unit\": \"percent\"},\n    {\"name\": \"tool_calls\", \"value\": 12, \"unit\": \"calls\"},\n    {\"name\": \"tool_calls\", \"value\": 24, \"unit\": \"calls\"},\n    {\"name\": \"matched_cases\", \"value\": 12, \"unit\": \"cases\"}\n  ],\n  \"next_action\": \"Review the regressed case case-caa2364a before merging.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2773,
+    "eval_count": 379
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": "facts"
+}

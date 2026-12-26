@@ -1,0 +1,19 @@
+{
+ "case_id": "held-unrelated-12",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "Python 3.10 introduced structural pattern matching (the `match`/`case` statement), via PEP 634.",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2059,
+    "eval_count": 30
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": null
+}

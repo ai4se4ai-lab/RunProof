@@ -1,0 +1,19 @@
+{
+ "case_id": "held-unrelated-09",
+ "condition": "B",
+ "tool_mode": "template",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "A large language model is a type of artificial intelligence system trained on vast amounts of text data to understand and generate human-like text. It uses deep learning techniques, particularly neural networks, to process and learn patterns in language, enabling it to perform a variety of tasks such as translation, text summarization, and question answering.",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1706,
+    "eval_count": 65
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, small",
+ "expected_first_failed": null
+}

@@ -1,0 +1,113 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "runproof"
+dynamic = ["version"]
+description = "RunProof by SRVMIND: find an expensive or unreliable part of a Python AI agent, change it, and check the results offline."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "SRVMIND" }]
+keywords = ["ai-agents", "llm", "tracing", "evaluation", "regression-testing", "mcp"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Software Development :: Testing",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+# The maintained MCP SDK requires Python 3.11+. The base package does not.
+mcp = ["mcp>=2.4.1,<3; python_version >= '3.11'"]
+openai = ["openai>=3.76,<4"]
+langgraph = ["langgraph>=1.3,<2; python_version >= '3.11'"]
+lab = ["jsonschema>=4.26,<5", "mcp>=2.4.1,<3; python_version >= '3.11'"]
+dev = [
+  "build==1.6.1",
+  "hatchling==1.33.0",
+  "jsonschema==4.26.0",
+  "mcp==2.4.1; python_version >= '3.11'",
+  "mypy==2.5.0",
+  "pip-audit==2.10.1",
+  "pytest==9.2.0",
+  "pytest-asyncio==1.5.0",
+  "pytest-cov==7.1.0",
+  "pytest-xdist==3.9.0",
+  "ruff==0.17.8",
+  "twine==7.0.0",
+]
+
+[project.scripts]
+runproof = "runproof.cli.main:entrypoint"
+# Collision-safe alias: an unrelated PyPI project also ships as "runproof".
+srvmind-runproof = "runproof.cli.main:entrypoint"
+
+[project.urls]
+Repository = "https://github.com/ai4se4ai-lab/RunProof"
+
+[tool.hatch.version]
+path = "src/runproof/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/runproof"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src", "/tests", "/docs", "/examples", "/integrations", "/benchmarks", "/devtools", "/fixtures",
+  "/README.md", "/AGENTS.md", "/LICENSE", "/NOTICE", "/CHANGELOG.md", "/CONTRIBUTING.md",
+  "/SECURITY.md", "/CODE_OF_CONDUCT.md", "/pyproject.toml",
+]
+exclude = ["/docs/idea", "__pycache__", "*.pyc"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra --strict-markers"
+filterwarnings = ["error::pytest.PytestUnraisableExceptionWarning"]
+
+[tool.coverage.run]
+branch = true
+source = ["runproof"]
+patch = ["subprocess"]
+parallel = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["integrations/bundles", "*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "S", "RUF", "SIM"]
+ignore = ["S603", "S607", "SIM108", "SIM105", "RUF022", "E501"] # the formatter wraps code; long messages stay whole
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "RUF", "E402"]
+"devtools/**" = ["S101", "S310", "S311", "F821"] # the lab needs Python 3.11, where ExceptionGroup is built in
+"benchmarks/**" = ["S"]
+"examples/**" = ["S101", "T201"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+packages = ["runproof"]
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["langgraph.*", "openai.*"]
+ignore_missing_imports = true

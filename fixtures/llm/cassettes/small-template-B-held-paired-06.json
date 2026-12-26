@@ -1,0 +1,51 @@
+{
+ "case_id": "held-paired-06",
+ "condition": "B",
+ "tool_mode": "template",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "{\"name\": \"runproof_compare\", \"arguments\": {\"baseline\": \"ds_1234567890abcdef\", \"candidate\": \"ds_abcdef1234567890\", \"max_new_failures\": 0}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1710,
+    "eval_count": 57
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_discover\", \"arguments\": {}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2180,
+    "eval_count": 15
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_compare\", \"arguments\": {\"baseline\": \"ds_#1\", \"candidate\": \"ds_#2\", \"max_new_failures\": 0}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2594,
+    "eval_count": 62
+   }
+  },
+  {
+   "content": "Decision: Pass\n\nMetrics:\n1. Correct answers: 12 -> 12, no change\n2. Tool calls: 24 -> 12, -12 (50.00% less)\n3. Input tokens: 10,800 -> 5,400, -5,400 (50.00% less)\n\nLimitation: Equal scores on these cases do not prove that the versions behave the same on others.\n\nNext action: Report the result now. If the developer wants this check on every change, offer a CI gate.",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3723,
+    "eval_count": 126
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"pass\",\n  \"source\": \"project\",\n  \"evidence\": [\n    \"Equal scores on these cases do not prove that the versions behave the same on others.\",\n    \"Run times are observed on one machine and are not used in any decision.\"\n  ],\n  \"claims\": [\n    {\n      \"name\": \"correct_answers\",\n      \"value\": 12,\n      \"unit\": \"runs\"\n    },\n    {\n      \"name\": \"tool_calls\",\n      \"value\": 12,\n      \"unit\": \"calls\"\n    },\n    {\n      \"name\": \"input_tokens\",\n      \"value\": 5400,\n      \"unit\": \"tokens\"\n    }\n  ],\n  \"next_action\": \"Report the result now. If the developer wants this check on every change, offer a CI gate.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3021,
+    "eval_count": 177
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, small",
+ "expected_first_failed": null
+}

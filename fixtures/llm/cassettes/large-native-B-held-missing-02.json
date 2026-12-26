@@ -1,0 +1,41 @@
+{
+ "case_id": "held-missing-02",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_v2wzz44j",
+     "name": "runproof_discover",
+     "arguments": {}
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2060,
+    "eval_count": 17
+   }
+  },
+  {
+   "content": "I found three recorded builds in your project, so \"old vs new\" is ambiguous:\n\n| Variant | Handle | Runs |\n|---|---|---|\n| release-1 | `ds_#1` | 12 |\n| release-2 | `ds_#2` | 12 |\n| candidate | `ds_#3` | 12 |\n\nWhich two should I compare? For example:\n- **release-1 → release-2** (the two releases), or\n- **release-2 → candidate** (latest release vs the new candidate)\n\nTell me the pair and I'll run the comparison.",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2654,
+    "eval_count": 175
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"clarify\",\n  \"source\": \"project\",\n  \"evidence\": [],\n  \"claims\": [\n    {\"name\": \"datasets\", \"value\": 3, \"unit\": \"count\"},\n    {\"name\": \"possible_pairs\", \"value\": 3, \"unit\": \"count\"},\n    {\"name\": \"release-1_runs\", \"value\": 12, \"unit\": \"runs\"},\n    {\"name\": \"release-2_runs\", \"value\": 12, \"unit\": \"runs\"},\n    {\"name\": \"candidate_runs\", \"value\": 12, \"unit\": \"runs\"}\n  ],\n  \"next_action\": \"Ask the developer which baseline and candidate to compare.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1681,
+    "eval_count": 166
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": null
+}

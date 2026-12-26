@@ -1,0 +1,19 @@
+{
+ "case_id": "held-permission-02",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "RunProof is a tool for comparing AI agent versions to verify cost or quality changes, diagnose repeated tool calls or retries, and investigate agent latency using recorded traces.",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2067,
+    "eval_count": 33
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": null
+}

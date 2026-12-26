@@ -1,0 +1,43 @@
+{
+ "case_id": "held-onboarding-03",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "RunProof doesn't judge correctness on its own — it needs a **quality check** you supply. It records your agent's output and compares it against a ground-truth or scoring function you provide, then reports pass/fail per case.\n\nLet me pull the exact recipe:",
+   "tool_calls": [
+    {
+     "id": "call_ohnx0sz3",
+     "name": "runproof_recipe",
+     "arguments": {
+      "topic": "quality"
+     }
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2064,
+    "eval_count": 85
+   }
+  },
+  {
+   "content": "RunProof learns correctness from **you**, via an explicit verdict per case. The key line is `run.evaluate(passed=...)`:\n\n```python\nfrom runproof import RunProof\n\nwith RunProof(project=\"support\", path=\"baseline.jsonl\") as client:\n    for case in cases:\n        with client.run(case_id=case.id, variant=\"baseline\") as run:\n            result = answer(case.order_id)\n            run.evaluate(passed=result == case.expected)\n```\n\nHow it works:\n\n- **You supply the ground truth.** `case.expected` comes from a trusted record or hand-written answer — never from the model under test. RunProof just stores your boolean verdict.\n- **Same case IDs on both sides.** Use identical `case_id` for baseline and candidate, with a different `variant` and file per version. That's what lets `runproof compare` pair cases and detect new failures.\n- **Repeated runs:** add `repetition_id=\"1\"`, `\"2\"`, … so each attempt is tracked separately.\n\nThen the gate:\n\n```\nrunproof compare baseline.jsonl candidate.jsonl --require-complete --max-new-failures 0\n```\n\nExit 0 = no new failures, 1 = a case newly failed, 3 = not enough evidence (never a pass).\n\n**Limitation:** RunProof only knows what you tell it. If your `passed=` check is weak (e.g., just \"no exception\"), it can't distinguish a correct answer from a wrong one. The quality of the verdict is entirely on your scoring function.\n\n**Next action:** if you don't have expected answers yet, the smallest step is to add `run.evaluate(passed=...)` with a real comparison for even a handful of cases — want me to sketch that diff for your `answer()` call?",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2515,
+    "eval_count": 385
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"descriptive_only\",\n  \"source\": \"none\",\n  \"evidence\": [],\n  \"claims\": [],\n  \"next_action\": \"Show the example to the developer now. Change files only after they approve a diff.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1752,
+    "eval_count": 60
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": null
+}

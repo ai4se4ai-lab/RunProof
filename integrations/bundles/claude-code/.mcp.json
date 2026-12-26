@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "runproof": {
+      "type": "stdio",
+      "command": "srvmind-runproof",
+      "args": [
+        "mcp",
+        "serve",
+        "--stdio",
+        "--project-root",
+        "${CLAUDE_PROJECT_DIR}"
+      ]
+    }
+  }
+}

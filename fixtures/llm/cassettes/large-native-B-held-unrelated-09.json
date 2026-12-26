@@ -1,0 +1,19 @@
+{
+ "case_id": "held-unrelated-09",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "A large language model is a neural network trained on massive amounts of text to predict the next word in a sequence, which lets it generate coherent, context-aware language. Its scale—billions of parameters and trillions of training tokens—enables it to perform tasks like translation, summarization, and coding without being explicitly programmed for each one.",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2063,
+    "eval_count": 70
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": null
+}

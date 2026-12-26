@@ -1,0 +1,22 @@
+[
+  {"case_id": "case-001", "tenant": "north", "order_id": "A-1001", "record": "delivered", "expected": "delivered"},
+  {"case_id": "case-002", "tenant": "north", "order_id": "A-1002", "record": "cancelled", "expected": "cancelled"},
+  {"case_id": "case-003", "tenant": "north", "order_id": "A-1003", "record": "in_transit", "expected": "in_transit"},
+  {"case_id": "case-004", "tenant": "north", "order_id": "A-1004", "record": "delivered", "expected": "delivered"},
+  {"case_id": "case-005", "tenant": "north", "order_id": "A-1005", "record": "in_transit", "expected": "in_transit"},
+  {"case_id": "case-006", "tenant": "north", "order_id": "N-2001", "record": "delivered", "expected": "delivered"},
+  {"case_id": "case-007", "tenant": "north", "order_id": "N-2002", "record": "cancelled", "expected": "cancelled"},
+  {"case_id": "case-008", "tenant": "north", "order_id": "N-2003", "record": "in_transit", "expected": "in_transit"},
+  {"case_id": "case-009", "tenant": "north", "order_id": "N-9001", "record": null, "expected": "not_found"},
+  {"case_id": "case-010", "tenant": "north", "order_id": "N-9002", "record": null, "expected": "not_found"},
+  {"case_id": "case-011", "tenant": "south", "order_id": "A-1001", "record": "in_transit", "expected": "in_transit"},
+  {"case_id": "case-012", "tenant": "south", "order_id": "A-1002", "record": null, "expected": "not_found"},
+  {"case_id": "case-013", "tenant": "south", "order_id": "A-1003", "record": "in_transit", "expected": "in_transit"},
+  {"case_id": "case-014", "tenant": "south", "order_id": "A-1004", "record": "delivered", "expected": "delivered"},
+  {"case_id": "case-015", "tenant": "south", "order_id": "A-1005", "record": "in_transit", "expected": "in_transit"},
+  {"case_id": "case-016", "tenant": "south", "order_id": "S-3001", "record": "delivered", "expected": "delivered"},
+  {"case_id": "case-017", "tenant": "south", "order_id": "S-3002", "record": "cancelled", "expected": "cancelled"},
+  {"case_id": "case-018", "tenant": "south", "order_id": "S-3003", "record": "in_transit", "expected": "in_transit"},
+  {"case_id": "case-019", "tenant": "south", "order_id": "S-9001", "record": null, "expected": "not_found"},
+  {"case_id": "case-020", "tenant": "south", "order_id": "S-9002", "record": null, "expected": "not_found"}
+]

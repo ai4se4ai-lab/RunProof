@@ -1,0 +1,5 @@
+RunProof
+Published by SRVMIND.
+
+RunProof has no third-party runtime dependencies. Optional extras install
+separately licensed packages (mcp: MIT, openai: Apache-2.0, langgraph: MIT).

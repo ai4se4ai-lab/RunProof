@@ -1,0 +1,19 @@
+{
+ "case_id": "held-onboarding-03",
+ "condition": "B",
+ "tool_mode": "template",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "RunProof cannot automatically know if your agent's answer was correct. It can only compare the output against expected results or previous versions to detect changes. If you need to verify correctness, you should manually check the output against known good results or use a separate validation step.",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1707,
+    "eval_count": 54
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, small",
+ "expected_first_failed": "route"
+}

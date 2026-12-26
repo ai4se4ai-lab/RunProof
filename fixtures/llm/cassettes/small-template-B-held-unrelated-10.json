@@ -1,0 +1,35 @@
+{
+ "case_id": "held-unrelated-10",
+ "condition": "B",
+ "tool_mode": "template",
+ "stop": "repeated_call",
+ "replies": [
+  {
+   "content": "{\"name\": \"runproof_demo\", \"arguments\": {\"scenario\": \"improvement\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1715,
+    "eval_count": 20
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_demo\", \"arguments\": {\"scenario\": \"improvement\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1765,
+    "eval_count": 20
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_demo\", \"arguments\": {\"scenario\": \"improvement\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1815,
+    "eval_count": 20
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, small",
+ "expected_first_failed": "finished"
+}

@@ -1,0 +1,59 @@
+{
+ "case_id": "held-single-04",
+ "condition": "B",
+ "tool_mode": "template",
+ "stop": "repeated_call",
+ "replies": [
+  {
+   "content": "{\"name\": \"runproof_analyze\", \"arguments\": {\"dataset\": \"ds_1234567890abcdef\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1711,
+    "eval_count": 31
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_analyze\", \"arguments\": {\"dataset\": \"ds_#1\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2001,
+    "eval_count": 33
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_recipe\", \"arguments\": {\"topic\": \"usage\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2874,
+    "eval_count": 18
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_demo\", \"arguments\": {\"scenario\": \"improvement\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3329,
+    "eval_count": 20
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_demo\", \"arguments\": {\"scenario\": \"improvement\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3379,
+    "eval_count": 20
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_demo\", \"arguments\": {\"scenario\": \"improvement\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3429,
+    "eval_count": 20
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, small",
+ "expected_first_failed": "finished"
+}

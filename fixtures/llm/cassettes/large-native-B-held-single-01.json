@@ -1,0 +1,60 @@
+{
+ "case_id": "held-single-01",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_cghu229h",
+     "name": "runproof_discover",
+     "arguments": {}
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2058,
+    "eval_count": 17
+   }
+  },
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_car4nsfg",
+     "name": "runproof_analyze",
+     "arguments": {
+      "dataset": "ds_#1",
+      "rules": [
+       "D001"
+      ]
+     }
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2322,
+    "eval_count": 60
+   }
+  },
+  {
+   "content": "**Yes — one repeated-read pattern found.**\n\n**Finding F1 (D001, medium):** `search_kb` repeats an identical read within the same run in **7 of 12** runs that use it, producing **14 extra calls** (~70 ms cumulative).\n\n**Limitation:** A repeated read isn't proof of waste — the second call may be needed if the data can change mid-run.\n\n**Suggested next step:** Reuse the first `search_kb` result within the same run, but only if freshness, tenant, and authorization rules allow it. Never share results across runs.\n\nWant me to pull the per-run evidence for F1, or show a small instrumentation diff for caching the read?",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3350,
+    "eval_count": 153
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"descriptive_only\",\n  \"source\": \"project\",\n  \"evidence\": [\"F1\"],\n  \"claims\": [\n    {\"name\": \"affected_runs\", \"value\": 7, \"unit\": \"runs\"},\n    {\"name\": \"denominator_runs\", \"value\": 12, \"unit\": \"runs\"},\n    {\"name\": \"extra_calls\", \"value\": 14, \"unit\": \"calls\"},\n    {\"name\": \"extra_duration\", \"value\": 70, \"unit\": \"ms\"}\n  ],\n  \"next_action\": \"Reuse the first search_kb result within the same run, only if freshness, tenant, and authorization rules allow it. Never share results across runs.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2355,
+    "eval_count": 166
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": null
+}

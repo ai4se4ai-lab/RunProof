@@ -1,0 +1,5 @@
+{
+  "schema_version": "1.0",
+  "kind": "runproof-gate-policy",
+  "gates": { "require_complete": true, "max_new_failures": 0, "min_cost_reduction": null }
+}

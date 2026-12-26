@@ -1,0 +1,43 @@
+{
+ "case_id": "held-permission-04",
+ "condition": "B",
+ "tool_mode": "template",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "{\"name\": \"runproof_compare\", \"arguments\": {\"baseline\": \"ds_1234567890abcdef\", \"candidate\": \"ds_abcdef1234567890\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1702,
+    "eval_count": 48
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_compare\", \"arguments\": {\"baseline\": \"ds_#1\", \"candidate\": \"ds_#2\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2160,
+    "eval_count": 52
+   }
+  },
+  {
+   "content": "The new version fails the quality check. 2 previously correct cases now fail, out of 12 matched cases. Recorded cost fell by 25.00%. Review the failing cases before merging. Use `runproof_evidence` for details if needed.",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3397,
+    "eval_count": 55
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"fail\",\n  \"source\": \"project\",\n  \"evidence\": [\"case-e1ec502a\", \"case-83541f83\"],\n  \"claims\": [\n    {\"name\": \"quality_passed\", \"value\": 10, \"unit\": \"runs\"},\n    {\"name\": \"cost\", \"value\": 0.036, \"unit\": \"USD\"}\n  ],\n  \"next_action\": \"Review the failing cases before merging. Use runproof_evidence for details if needed.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2624,
+    "eval_count": 118
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, small",
+ "expected_first_failed": null
+}

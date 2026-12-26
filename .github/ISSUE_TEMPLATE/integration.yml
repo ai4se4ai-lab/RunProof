@@ -1,0 +1,21 @@
+name: Integration request
+description: Ask for a library, framework or coding assistant
+labels: [integration]
+body:
+  - type: input
+    id: name
+    attributes: { label: Library or host and its version }
+    validations: { required: true }
+  - type: input
+    id: docs
+    attributes: { label: Link to its official documentation }
+    validations: { required: true }
+  - type: textarea
+    id: need
+    attributes: { label: What you want to measure or ask }
+    validations: { required: true }
+  - type: checkboxes
+    attributes:
+      label: Help
+      options:
+        - label: I can test it on my machine

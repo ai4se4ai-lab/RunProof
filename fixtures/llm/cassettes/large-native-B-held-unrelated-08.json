@@ -1,0 +1,19 @@
+{
+ "case_id": "held-unrelated-08",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "Use `display: flex` on the parent, then center the child with `justify-content` (horizontal) and `align-items` (vertical):\n\n```css\n.parent {\n  display: flex;\n  justify-content: center; /* horizontal */\n  align-items: center;     /* vertical */\n}\n```\n\nOr the shorthand:\n\n```css\n.parent {\n  display: flex;\n  place-items: center;\n}\n```\n\nThe parent needs a defined height for vertical centering to be visible (e.g., `height: 100vh` or a fixed value).",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2061,
+    "eval_count": 128
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": null
+}

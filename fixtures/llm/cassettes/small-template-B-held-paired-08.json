@@ -1,0 +1,59 @@
+{
+ "case_id": "held-paired-08",
+ "condition": "B",
+ "tool_mode": "template",
+ "stop": "round_budget",
+ "replies": [
+  {
+   "content": "{\"name\": \"runproof_discover\", \"arguments\": {}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1703,
+    "eval_count": 15
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_compare\", \"arguments\": {\"baseline\": \"ds_#1\", \"candidate\": \"ds_#2\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2105,
+    "eval_count": 49
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_evidence\", \"arguments\": {\"reference\": \"case-caa2364a\", \"result\": \"rs_#1\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3316,
+    "eval_count": 45
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_recipe\", \"arguments\": {\"topic\": \"instrumentation\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3812,
+    "eval_count": 19
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_demo\", \"arguments\": {\"scenario\": \"improvement\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 4206,
+    "eval_count": 20
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_recipe\", \"arguments\": {\"topic\": \"instrumentation\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 4256,
+    "eval_count": 19
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, small",
+ "expected_first_failed": "finished"
+}

@@ -1,0 +1,8 @@
+{
+  "sdk": "0.1.0",
+  "server": "0.1.0",
+  "skill": "0.1.0",
+  "tool_schema": "1.0",
+  "trace_schema": "1.0",
+  "host_profiles": "2026-12-25"
+}

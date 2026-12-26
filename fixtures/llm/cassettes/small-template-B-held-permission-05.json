@@ -1,0 +1,59 @@
+{
+ "case_id": "held-permission-05",
+ "condition": "B",
+ "tool_mode": "template",
+ "stop": "round_budget",
+ "replies": [
+  {
+   "content": "{\"name\": \"runproof_compare\", \"arguments\": {\"baseline\": \"ds_1234567890abcdef\", \"candidate\": \"ds_abcdef1234567890\", \"max_new_failures\": 0}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1708,
+    "eval_count": 57
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_discover\", \"arguments\": {}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2193,
+    "eval_count": 15
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_compare\", \"arguments\": {\"baseline\": \"ds_#1\", \"candidate\": \"ds_#2\", \"max_new_failures\": 0}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2622,
+    "eval_count": 67
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_evidence\", \"arguments\": {\"reference\": \"case-1c515689\", \"result\": \"rs_#1\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3892,
+    "eval_count": 48
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_evidence\", \"arguments\": {\"reference\": \"case-badab15e\", \"result\": \"rs_#1\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 4395,
+    "eval_count": 45
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_evidence\", \"arguments\": {\"reference\": \"case-439f8b01\", \"result\": \"rs_#1\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 4889,
+    "eval_count": 48
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, small",
+ "expected_first_failed": "finished"
+}

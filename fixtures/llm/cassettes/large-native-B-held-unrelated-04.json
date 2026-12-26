@@ -1,0 +1,19 @@
+{
+ "case_id": "held-unrelated-04",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "A **list** is mutable (you can add, remove, or change elements), while a **tuple** is immutable (fixed after creation).\n\n```python\n# List\nmy_list = [1, 2, 3]\nmy_list.append(4)      # OK\nmy_list[0] = 99        # OK\n\n# Tuple\nmy_tuple = (1, 2, 3)\n# my_tuple.append(4)   # AttributeError\n# my_tuple[0] = 99     # TypeError\n```\n\nKey differences:\n- **Mutability**: lists can be modified; tuples cannot.\n- **Performance**: tuples are slightly faster and use less memory.\n- **Hashability**: tuples can be used as dictionary keys or set members; lists cannot.\n- **Syntax**: lists use `[]`, tuples use `()`.\n\nUse a tuple when the data should not change (e.g., coordinates, database rows); use a list when you need to modify the collection.",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2064,
+    "eval_count": 212
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": null
+}

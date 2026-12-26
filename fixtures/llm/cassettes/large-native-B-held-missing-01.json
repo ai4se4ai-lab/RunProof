@@ -1,0 +1,41 @@
+{
+ "case_id": "held-missing-01",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_jtu6fhor",
+     "name": "runproof_discover",
+     "arguments": {}
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2064,
+    "eval_count": 17
+   }
+  },
+  {
+   "content": "I found three recorded datasets in your project:\n\n1. **release-1** (12 runs)\n2. **release-2** (12 runs)\n3. **candidate** (12 runs)\n\nWhich two should I compare? For example:\n- **release-1 → release-2** (the last two releases)\n- **release-2 → candidate** (latest release vs. the new candidate)\n- **release-1 → candidate** (first release vs. candidate)\n\nLet me know and I'll run the comparison.",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2667,
+    "eval_count": 119
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"clarify\",\n  \"source\": \"project\",\n  \"evidence\": [],\n  \"claims\": [\n    {\"name\": \"datasets_found\", \"value\": 3, \"unit\": \"datasets\"},\n    {\"name\": \"release-1_runs\", \"value\": 12, \"unit\": \"runs\"},\n    {\"name\": \"release-2_runs\", \"value\": 12, \"unit\": \"runs\"},\n    {\"name\": \"candidate_runs\", \"value\": 12, \"unit\": \"runs\"}\n  ],\n  \"next_action\": \"Ask the developer which baseline and candidate to compare.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1638,
+    "eval_count": 146
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": null
+}

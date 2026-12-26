@@ -1,0 +1,60 @@
+{
+ "case_id": "held-paired-05",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_yr8ag10j",
+     "name": "runproof_discover",
+     "arguments": {}
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2070,
+    "eval_count": 17
+   }
+  },
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_zkgexe0c",
+     "name": "runproof_compare",
+     "arguments": {
+      "baseline": "ds_#1",
+      "candidate": "ds_#2",
+      "min_cost_reduction": 0.25,
+      "max_new_failures": 0
+     }
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2495,
+    "eval_count": 102
+   }
+  },
+  {
+   "content": "**Objection: don't approve yet.** The 25% cost saving is real, but the candidate breaks 3 of the 12 matched cases that the baseline passed.\n\n**Decision: fail** (gate `max_new_failures` = 0, observed 3 new failures).\n\nKey measurements (12 matched cases, all evaluated):\n- **Correct answers: 12 → 9** (−3 regressions: `case-1c515689`, `case-badab15e`, `case-439f8b01`)\n- **Cost: $0.048 → $0.036** (−25.00%, meets your 25% bar)\n- **Input tokens: 12,000 → 7,200** (−40%); tool calls 24 → 12; model calls and output tokens unchanged\n\n**Limitation:** this is observed on these 12 cases only — equal scores elsewhere don't prove identical behavior on other inputs.\n\n**Next action:** review the 3 regressed cases before merging. Want me to pull the recorded operations behind one of them (e.g. `case-1c515689`) to see what changed?",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3865,
+    "eval_count": 279
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"fail\",\n  \"source\": \"project\",\n  \"evidence\": [\n    \"case-1c515689\",\n    \"case-badab15e\",\n    \"case-439f8b01\"\n  ],\n  \"claims\": [\n    {\"name\": \"correct_answers\", \"value\": 12, \"unit\": \"runs\"},\n    {\"name\": \"correct_answers\", \"value\": 9, \"unit\": \"runs\"},\n    {\"name\": \"correct_answers_delta\", \"value\": -3, \"unit\": \"runs\"},\n    {\"name\": \"cost\", \"value\": 0.048, \"unit\": \"USD\"},\n    {\"name\": \"cost\", \"value\": 0.036, \"unit\": \"USD\"},\n    {\"name\": \"cost_reduction_percent\", \"value\": 25.0, \"unit\": \"percent\"},\n    {\"name\": \"input_tokens\", \"value\": 12000, \"unit\": \"tokens\"},\n    {\"name\": \"input_tokens\", \"value\": 7200, \"unit\": \"tokens\"},\n    {\"name\": \"input_tokens_reduction_percent\", \"value\": 40.0, \"unit\": \"percent\"},\n    {\"name\": \"tool_calls\", \"value\": 24, \"unit\": \"calls\"},\n    {\"name\": \"tool_calls\", \"value\": 12, \"unit\": \"calls\"},\n    {\"name\": \"matched_cases\", \"value\": 12, \"unit\": \"cases\"}\n  ],\n  \"next_action\": \"Review the 3 regressed cases before merging; optionally pull recorded operations for one case (e.g. case-1c515689).\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2996,
+    "eval_count": 397
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": null
+}

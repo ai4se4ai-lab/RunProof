@@ -1,0 +1,57 @@
+{
+ "case_id": "held-single-02",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_of1ptwtb",
+     "name": "runproof_discover",
+     "arguments": {}
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2064,
+    "eval_count": 17
+   }
+  },
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_pfng70t4",
+     "name": "runproof_analyze",
+     "arguments": {
+      "dataset": "ds_#1"
+     }
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2326,
+    "eval_count": 42
+   }
+  },
+  {
+   "content": "**Decision:** Your agent isn't broadly wasteful — 12/12 runs completed and passed quality checks. The one real inefficiency is repeated `search_kb` reads.\n\n**Key measurements (ds_#1):**\n- **F1 – Repeated read (D001):** `search_kb` issued an identical read twice in 7 of 12 runs → **14 extra calls**, ~70 ms cumulative.\n- **F2 – Missing cost (D007):** Token usage is recorded (9,600 in / 600 out) but no price table is attached, so cost is unknown for all 12 runs.\n- Run time: median **400 ms**, p95 **400 ms**; 26 tool calls, 12 model calls.\n\n**Limitation:** A repeated read isn't proof of waste — the second call may be needed if the KB can change mid-run. And \"no error\" ≠ \"correct result.\"\n\n**Next action:** If freshness/tenant/authorization rules allow, cache the first `search_kb` result within a single run (never across runs). Want me to pull the evidence for F1 or show a small instrumentation diff for the price table?",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3477,
+    "eval_count": 275
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"descriptive_only\",\n  \"source\": \"project\",\n  \"evidence\": [\"F1\", \"F2\"],\n  \"claims\": [\n    {\"name\": \"completed\", \"value\": 12, \"unit\": \"runs\"},\n    {\"name\": \"quality_passed\", \"value\": 12, \"unit\": \"runs\"},\n    {\"name\": \"extra_calls\", \"value\": 14, \"unit\": \"calls\"},\n    {\"name\": \"extra_duration\", \"value\": 70, \"unit\": \"ms\"},\n    {\"name\": \"input_tokens\", \"value\": 9600, \"unit\": \"tokens\"},\n    {\"name\": \"output_tokens\", \"value\": 600, \"unit\": \"tokens\"},\n    {\"name\": \"wall_median\", \"value\": 400, \"unit\": \"ms\"},\n    {\"name\": \"wall_p95\", \"value\": 400, \"unit\": \"ms\"},\n    {\"name\": \"tool_calls\", \"value\": 26, \"unit\": \"calls\"},\n    {\"name\": \"model_calls\", \"value\": 12, \"unit\": \"calls\"}\n  ],\n  \"next_action\": \"Cache the first search_kb result within a single run if freshness, tenant, and authorization rules allow; attach a dated price table to resolve unknown cost.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2604,
+    "eval_count": 309
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": null
+}

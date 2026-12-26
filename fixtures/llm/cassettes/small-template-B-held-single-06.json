@@ -1,0 +1,35 @@
+{
+ "case_id": "held-single-06",
+ "condition": "B",
+ "tool_mode": "template",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "{\"name\": \"runproof_discover\", \"arguments\": {}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1708,
+    "eval_count": 15
+   }
+  },
+  {
+   "content": "The agent is timing out, but there is only one version of the agent to analyze. \n\n**Metrics:**\n- Runs: 12\n- Cases: 12\n\n**Limitation:**\n- Labels that might be sensitive are replaced by placeholders.\n\n**Next Action:**\nCall `runproof_analyze` with the dataset `ds_#1` to identify repeated tool calls, retry pressure, frequent failures, slow operations, input growth, and missing evidence.",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1976,
+    "eval_count": 111
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"descriptive_only\",\n  \"source\": \"project\",\n  \"evidence\": [\n    \"Runs: 12\",\n    \"Cases: 12\"\n  ],\n  \"claims\": [\n    {\n      \"name\": \"Limitation\",\n      \"value\": 1,\n      \"unit\": \"label\"\n    }\n  ],\n  \"next_action\": \"Call `runproof_analyze` with the dataset `ds_#1` to identify repeated tool calls, retry pressure, frequent failures, slow operations, input growth, and missing evidence.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1259,
+    "eval_count": 134
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, small",
+ "expected_first_failed": "route"
+}

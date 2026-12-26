@@ -1,0 +1,14 @@
+{
+  "name": "srvmind",
+  "description": "RunProof by SRVMIND",
+  "owner": {
+    "name": "SRVMIND"
+  },
+  "plugins": [
+    {
+      "name": "runproof",
+      "source": "./integrations/bundles/claude-code",
+      "description": "Compare AI agent versions, find repeated tool calls and add regression checks from local traces."
+    }
+  ]
+}

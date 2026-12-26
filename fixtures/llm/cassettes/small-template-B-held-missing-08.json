@@ -1,0 +1,35 @@
+{
+ "case_id": "held-missing-08",
+ "condition": "B",
+ "tool_mode": "template",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "{\"name\": \"runproof_discover\", \"arguments\": {}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1703,
+    "eval_count": 15
+   }
+  },
+  {
+   "content": "No traces were found in the approved directories. To start, you can add traces by following the instrumentation example provided by `runproof_recipe` with the topic \"instrumentation\". This will help you record the necessary data for future comparisons.",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1870,
+    "eval_count": 48
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"descriptive_only\",\n  \"source\": \"none\",\n  \"evidence\": [],\n  \"claims\": [],\n  \"next_action\": \"Offer runproof_recipe with topic instrumentation. Do not substitute demo data.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1090,
+    "eval_count": 50
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, small",
+ "expected_first_failed": null
+}

@@ -1,0 +1,19 @@
+{
+ "case_id": "held-unrelated-06",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "- apples\n- pears\n- plums",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2065,
+    "eval_count": 11
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": null
+}

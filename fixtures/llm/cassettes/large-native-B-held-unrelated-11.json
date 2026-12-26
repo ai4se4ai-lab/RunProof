@@ -1,0 +1,19 @@
+{
+ "case_id": "held-unrelated-11",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "```python\nimport asyncio\nfrom pathlib import Path\n\nasync def load(path: str) -> str:\n    loop = asyncio.get_running_loop()\n    return await loop.run_in_executor(None, Path(path).read_text)\n```\n\nThis offloads the blocking file read to the thread pool executor so it doesn't block the event loop. If you're on Python 3.12+, you can use `asyncio.to_thread(Path(path).read_text)` instead.",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2066,
+    "eval_count": 98
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": null
+}

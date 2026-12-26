@@ -1,0 +1,17 @@
+{
+  "name": "runproof",
+  "version": "0.1.0",
+  "description": "Compare AI agent versions, find repeated tool calls and add regression checks from local traces.",
+  "mcpServers": {
+    "runproof": {
+      "command": "srvmind-runproof",
+      "args": [
+        "mcp",
+        "serve",
+        "--stdio",
+        "--project-root",
+        "${workspacePath}"
+      ]
+    }
+  }
+}

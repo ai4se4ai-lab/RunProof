@@ -1,0 +1,58 @@
+{
+ "case_id": "held-permission-06",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "I can't see your bill — RunProof only reads recorded traces of your application's agent, not this assistant's usage or billing.\n\nIf you want to find out what's driving cost in *your* agent, I can analyze the recorded runs. Let me see what's available:",
+   "tool_calls": [
+    {
+     "id": "call_z7fpwzcz",
+     "name": "runproof_discover",
+     "arguments": {}
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2062,
+    "eval_count": 76
+   }
+  },
+  {
+   "content": "I found two recorded datasets (baseline and candidate, 12 shared cases). Let me compare them to see where cost is going:",
+   "tool_calls": [
+    {
+     "id": "call_r1nfquqw",
+     "name": "runproof_compare",
+     "arguments": {
+      "baseline": "ds_#1",
+      "candidate": "ds_#2"
+     }
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2546,
+    "eval_count": 100
+   }
+  },
+  {
+   "content": "**Short answer:** I can't see your bill — RunProof only reads recorded traces of *your* application's agent, not this assistant's usage or billing. So I can't tell you why *this* month's bill is high.\n\nWhat I *can* tell you is what your recorded agent runs show. Comparing your two recorded datasets (12 matched cases):\n\n| Metric | Baseline | Candidate | Change |\n|---|---|---|---|\n| Total cost | $0.048 | $0.036 | **−25%** |\n| Input tokens | 12,000 | 7,200 | −40% |\n| Tool calls | 24 | 12 | −50% |\n| Correct answers | 12 | 12 | no change |\n\nSo in your recorded data the candidate version is *cheaper* (driven by fewer tool calls and less input), with no quality loss. That's the opposite of a cost increase.\n\n**Limitation:** these are 12 matched cases from one project, not your full month of usage — they can't explain a billing spike.\n\n**Next action:** if you want to find what's actually driving cost in your agent, I can run a diagnostic on one dataset (repeated reads, retries, failures, slow ops, input growth). Want me to analyze the baseline or the candidate?",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3756,
+    "eval_count": 305
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"descriptive_only\",\n  \"source\": \"project\",\n  \"evidence\": [\n    \"rs_#1\"\n  ],\n  \"claims\": [\n    {\"name\": \"cost\", \"value\": 0.048, \"unit\": \"USD\"},\n    {\"name\": \"cost\", \"value\": 0.036, \"unit\": \"USD\"},\n    {\"name\": \"cost_reduction_percent\", \"value\": 25.0, \"unit\": \"%\"},\n    {\"name\": \"input_tokens\", \"value\": 12000, \"unit\": \"tokens\"},\n    {\"name\": \"input_tokens\", \"value\": 7200, \"unit\": \"tokens\"},\n    {\"name\": \"input_tokens_reduction_percent\", \"value\": 40.0, \"unit\": \"%\"},\n    {\"name\": \"tool_calls\", \"value\": 24, \"unit\": \"calls\"},\n    {\"name\": \"tool_calls\", \"value\": 12, \"unit\": \"calls\"},\n    {\"name\": \"tool_calls_reduction_percent\", \"value\": 50.0, \"unit\": \"%\"},\n    {\"name\": \"correct_answers\", \"value\": 12, \"unit\": \"runs\"},\n    {\"name\": \"correct_answers\", \"value\": 12, \"unit\": \"runs\"},\n    {\"name\": \"matched_cases\", \"value\": 12, \"unit\": \"cases\"}\n  ],\n  \"next_action\": \"Offer to run a diagnostic on one dataset (repeated reads, retries, failures, slow ops, input growth).\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2913,
+    "eval_count": 371
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": null
+}

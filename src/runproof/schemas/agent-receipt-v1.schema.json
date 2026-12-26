@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RunProof agent receipt",
+  "description": "Written by `runproof agent setup --apply` so that `remove` can undo exactly what setup did.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "host",
+    "scope",
+    "runproof_version",
+    "profile_version",
+    "config",
+    "entry",
+    "files"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "kind": {
+      "const": "runproof-agent-receipt"
+    },
+    "host": {
+      "type": "string"
+    },
+    "scope": {
+      "enum": [
+        "project",
+        "user"
+      ]
+    },
+    "runproof_version": {
+      "type": "string"
+    },
+    "profile_version": {
+      "type": "string"
+    },
+    "config": {
+      "type": "string",
+      "description": "Host configuration file, relative to the project or home directory"
+    },
+    "entry": {
+      "description": "The server entry this setup created, or null when it already existed",
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "fingerprint",
+            "value",
+            "created_parents",
+            "created_file"
+          ],
+          "properties": {
+            "fingerprint": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "value": {
+              "type": "object"
+            },
+            "created_parents": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "created_file": {
+              "type": "boolean"
+            }
+          }
+        }
+      ]
+    },
+    "files": {
+      "type": "object",
+      "description": "Installed skill files and their SHA-256 digests",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    }
+  }
+}

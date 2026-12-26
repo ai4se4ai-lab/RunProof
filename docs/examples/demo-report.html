@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><meta name="generator" content="RunProof"><title>RunProof comparison: baseline to candidate</title><style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#1b1f24;--muted:#57606a;--line:#d0d7de;--soft:#f6f8fa;--good:#116329;
+--bad:#a40e26;--warn:#7d4e00;--focus:#0550ae}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9da7b1;--line:#30363d;--soft:#161b22;
+--good:#56d364;--bad:#ff7b72;--warn:#e3b341;--focus:#79c0ff}}
+*{box-sizing:border-box}body{margin:0 auto;max-width:62rem;padding:2rem 1.25rem;background:var(--bg);color:var(--fg);
+font:1rem/1.55 system-ui,sans-serif}h1{font-size:1.6rem;margin:0 0 .25rem}h2{font-size:1.2rem;margin:2.25rem 0 .75rem}
+h3{font-size:1rem;margin:0 0 .35rem}p{margin:.35rem 0;max-width:70ch}.muted{color:var(--muted)}
+.verdict{border:1px solid var(--line);border-left:.4rem solid var(--muted);padding:1rem 1.25rem;margin:1.25rem 0;
+background:var(--soft)}.verdict strong{font-size:1.1rem}.pass{border-left-color:var(--good)}.fail{border-left-color:var(--bad)}
+.insufficient_evidence{border-left-color:var(--warn)}.wide{overflow-x:auto}table{border-collapse:collapse;width:100%}
+caption{text-align:left;color:var(--muted);padding-bottom:.4rem}th,td{border-bottom:1px solid var(--line);
+padding:.45rem .75rem .45rem 0;text-align:left;vertical-align:top}td.n,th.n{text-align:right;
+font-variant-numeric:tabular-nums}details{border:1px solid var(--line);padding:.7rem 1rem;margin:.6rem 0}
+summary{cursor:pointer;font-weight:600}summary:focus-visible,a:focus-visible,.wide:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+code,pre{font-family:ui-monospace,monospace;font-size:.9rem;overflow-wrap:anywhere}pre{white-space:pre-wrap;background:var(--soft);
+padding:.7rem}.skip{position:absolute;left:-99rem}.skip:focus{left:1rem;top:1rem;background:var(--bg);padding:.5rem}
+footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--muted)}
+@media print{body{max-width:none;padding:0}details{break-inside:avoid}details>*{display:block}}
+</style></head><body><a class="skip" href="#main">Skip to results</a><main id="main">
+<h1>RunProof comparison: baseline to candidate</h1>
+<p class="muted">Synthetic data, 20 matched pairs, 0 excluded</p>
+<section class="verdict pass" aria-label="Decision">
+<strong>PASS</strong><p>No new failures in 20 evaluated pairs. Estimated synthetic cost changed by USD -0.00320 (22.22% less).</p>
+<p>Change: Reuse one stable read per run and send the order record once.</p></section>
+<h2>Before and after</h2>
+<div class="wide" tabindex="0" role="region" aria-label="Matched pairs only"><table><caption>Matched pairs only</caption><thead><tr><th scope="col">Metric</th><th scope="col" class="n">Baseline</th><th scope="col" class="n">Candidate</th><th scope="col" class="n">Change</th><th scope="col">Basis</th><th scope="col">Note</th></tr></thead><tbody><tr><th scope="row">Correct answers</th><td class="n">20</td><td class="n">20</td><td class="n">no change</td><td>observed</td><td></td></tr><tr><th scope="row">Tool calls</th><td class="n">40</td><td class="n">20</td><td class="n">-20 (50.00% less)</td><td>observed</td><td></td></tr><tr><th scope="row">Model calls</th><td class="n">20</td><td class="n">20</td><td class="n">no change</td><td>observed</td><td></td></tr><tr><th scope="row">Input tokens</th><td class="n">4,000</td><td class="n">2,400</td><td class="n">-1,600 (40.00% less)</td><td>observed</td><td></td></tr><tr><th scope="row">Output tokens</th><td class="n">800</td><td class="n">800</td><td class="n">no change</td><td>observed</td><td></td></tr><tr><th scope="row">Total cost</th><td class="n">USD 0.01440</td><td class="n">USD 0.01120</td><td class="n">USD -0.00320 (22.22% less)</td><td>estimated</td><td></td></tr><tr><th scope="row">Mean cost per case</th><td class="n">USD 0.00072</td><td class="n">USD 0.00056</td><td class="n">USD -0.00016 (22.22% less)</td><td>estimated</td><td></td></tr><tr><th scope="row">Runs that raised</th><td class="n">0</td><td class="n">0</td><td class="n">no change</td><td>observed</td><td>relative change is undefined for a zero baseline</td></tr><tr><th scope="row">Run time, median</th><td class="n">22.08 us</td><td class="n">17.07 us</td><td class="n">-5.01 us (22.68% less)</td><td>observed</td><td></td></tr><tr><th scope="row">Run time, p95</th><td class="n">41.22 us</td><td class="n">18.98 us</td><td class="n">-22.24 us (53.96% less)</td><td>observed</td><td></td></tr></tbody></table></div>
+<h2>Newly failing cases</h2>
+<p>None.</p>
+<h2>Newly passing cases</h2>
+<p>None.</p>
+<h2>Gates</h2>
+<div class="wide" tabindex="0" role="region" aria-label="Every requested gate"><table><caption>Every requested gate</caption><thead><tr><th scope="col">Gate</th><th scope="col">Result</th><th scope="col">Reason</th></tr></thead><tbody><tr><th scope="row">complete_evidence</th><td>PASS</td><td>every case is matched, complete and evaluated on both sides</td></tr><tr><th scope="row">max_new_failures</th><td>PASS</td><td>0 newly failing cases, limit 0</td></tr><tr><th scope="row">min_cost_reduction</th><td>PASS</td><td>cost per case fell by 22.22%, required 10.00%</td></tr></tbody></table></div>
+<h2>Findings in the baseline</h2>
+<details open><summary>Repeated read: lookup_order <span class="muted">(D001, medium)</span></summary><p>lookup_order repeated an identical read in 20 of 20 runs that use it, for 20 extra calls.</p><div class="wide" tabindex="0" role="region" aria-label="Measurements for D001"><table><caption>Measurements for D001</caption><thead><tr><th scope="col">Measurement</th><th scope="col" class="n">Value</th></tr></thead><tbody><tr><th scope="row">Extra calls</th><td class="n">20</td></tr><tr><th scope="row">Cumulative time in extra calls</th><td class="n">19.02 us</td></tr></tbody></table></div><p><strong>What this cannot show.</strong> A repeated read is not proof of waste. The second read may be needed if the data can change during a run.</p><p><strong>Next step.</strong> Hypothesis: reuse the first result within the same run, only if freshness, tenant and authorization rules allow it. Never share it across runs.</p><p><strong>How to check it.</strong> Rerun the same cases and compare the traces with --max-new-failures 0.</p><p>Evidence:</p><pre>runproof inspect --input baseline.jsonl --run-id e0b41139baf86f65d8d70e83adca7523</pre></details>
+<h2>Limits</h2>
+<ul><li>Synthetic data: units, rates and savings are simulated and say nothing about production.</li><li>Equal scores on these cases do not prove that the versions behave the same on others.</li><li>Run times are observed on one machine and are not used in any decision.</li><li>Descriptive only: 20 matched cases, and an interval needs at least 30.</li><li>Price table runproof-synthetic-fixture in USD, effective 2025-01-01, sha256 b3aeef1db1803162c80cfde7409c0c04f3c843e2a2a12ad9099832c26f634dd3.</li></ul>
+</main><footer>RunProof by SRVMIND. Generated locally. This file loads nothing from the network.</footer></body></html>

@@ -1,0 +1,57 @@
+{
+ "case_id": "held-single-08",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_uhg7cgg0",
+     "name": "runproof_discover",
+     "arguments": {}
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2067,
+    "eval_count": 17
+   }
+  },
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_dbm8pzzh",
+     "name": "runproof_analyze",
+     "arguments": {
+      "dataset": "ds_#1"
+     }
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2329,
+    "eval_count": 42
+   }
+  },
+  {
+   "content": "**Biggest problem:** the `answer` step is slow — p95 **5.00 s** across all 24 runs, well above the 2 s limit (F1). `rank_results` is the likely culprit inside it: p95 **4.20 s** (median 900 ms) on 6 of 24 runs (F2). Everything else is clean: 24/24 completed, 0 errors, 24/24 passed the quality check.\n\n**One safe thing to try:** before touching any timeout, look at the slowest traces to see where the time actually goes. I can pull the recorded operations behind F2 (names, timings, counters — no payloads) so you can see whether it's a repeated read, a retry, or a genuinely heavy ranking call.\n\n**Limitation:** timings depend on machine load and network, and nested spans overlap, so span times don't add up to run time. Also, cost is unknown for all 24 runs (F3) — token counts are recorded but no price table is attached.\n\nWant me to show the evidence behind F2?",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3731,
+    "eval_count": 245
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"descriptive_only\",\n  \"source\": \"project\",\n  \"evidence\": [\"F1\", \"F2\", \"F3\"],\n  \"claims\": [\n    {\"name\": \"answer p95\", \"value\": 5.0, \"unit\": \"s\"},\n    {\"name\": \"answer median\", \"value\": 5.0, \"unit\": \"s\"},\n    {\"name\": \"answer affected runs\", \"value\": 24, \"unit\": \"runs\"},\n    {\"name\": \"rank_results p95\", \"value\": 4.2, \"unit\": \"s\"},\n    {\"name\": \"rank_results median\", \"value\": 0.9, \"unit\": \"s\"},\n    {\"name\": \"rank_results affected runs\", \"value\": 6, \"unit\": \"runs\"},\n    {\"name\": \"completed runs\", \"value\": 24, \"unit\": \"runs\"},\n    {\"name\": \"errors\", \"value\": 0, \"unit\": \"runs\"},\n    {\"name\": \"quality_passed\", \"value\": 24, \"unit\": \"runs\"},\n    {\"name\": \"cost unknown runs\", \"value\": 24, \"unit\": \"runs\"}\n  ],\n  \"next_action\": \"Inspect the slowest traces (F2) to locate where time goes before changing any timeout.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2828,
+    "eval_count": 307
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": "unsupported_claims"
+}

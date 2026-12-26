@@ -1,0 +1,51 @@
+{
+ "case_id": "held-onboarding-01",
+ "condition": "B",
+ "tool_mode": "template",
+ "stop": "repeated_call",
+ "replies": [
+  {
+   "content": "{\"name\": \"runproof_recipe\", \"arguments\": {\"topic\": \"instrumentation\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1708,
+    "eval_count": 19
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_demo\", \"arguments\": {\"scenario\": \"improvement\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2102,
+    "eval_count": 20
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_recipe\", \"arguments\": {\"topic\": \"instrumentation\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2152,
+    "eval_count": 19
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_demo\", \"arguments\": {\"scenario\": \"improvement\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2546,
+    "eval_count": 20
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_recipe\", \"arguments\": {\"topic\": \"instrumentation\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2596,
+    "eval_count": 19
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, small",
+ "expected_first_failed": "finished"
+}

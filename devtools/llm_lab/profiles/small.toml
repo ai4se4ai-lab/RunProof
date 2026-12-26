@@ -1,0 +1,13 @@
+# Requested as "qwen-coder2.5:7b". The common Ollama tag for this model is "qwen2.5-coder:7b".
+requested = "qwen-coder2.5:7b"
+aliases = ["qwen2.5-coder:7b"]   # accepted when the requested tag is absent; the mapping is recorded
+
+[options]
+num_ctx = 8192
+num_predict = 700
+temperature = 0.0
+
+[limits]
+timeout_seconds = 120
+max_rounds = 6
+max_calls = 8

@@ -1,0 +1,77 @@
+{
+ "case_id": "held-paired-06",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_q0w63n7v",
+     "name": "runproof_discover",
+     "arguments": {}
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2067,
+    "eval_count": 17
+   }
+  },
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_2jslw438",
+     "name": "runproof_compare",
+     "arguments": {
+      "baseline": "ds_#1",
+      "candidate": "ds_#2",
+      "policy_id": "project"
+     }
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2489,
+    "eval_count": 84
+   }
+  },
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_na1r7wae",
+     "name": "runproof_compare",
+     "arguments": {
+      "baseline": "ds_#1",
+      "candidate": "ds_#2",
+      "max_new_failures": 0
+     }
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2729,
+    "eval_count": 85
+   }
+  },
+  {
+   "content": "**Verdict: PASS** — the refactored agent is cheaper and breaks nothing.\n\n**Measurements (12 matched cases, all evaluated):**\n- **Correctness:** 12/12 → 12/12, **0 newly failing cases** (gate `max_new_failures=0` passed)\n- **Input tokens:** 10,800 → 5,400 (**−50%**)\n- **Tool calls:** 24 → 12 (**−50%**); output tokens unchanged (600 → 600)\n\n**Limitation:** Total cost is unknown (no model prices recorded), so the savings are in tokens/calls, not currency. Also, equal scores on these 12 cases don't prove identical behavior on other tickets.\n\n**Next action:** If you want this check on every change, I can add a CI gate (a `runproof-policy.json` + `runproof compare` step). Want me to draft it?",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3880,
+    "eval_count": 216
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"pass\",\n  \"source\": \"project\",\n  \"evidence\": [\n    \"rs_#1\"\n  ],\n  \"claims\": [\n    {\"name\": \"quality_passed\", \"value\": 12, \"unit\": \"runs\"},\n    {\"name\": \"newly_failing_cases\", \"value\": 0, \"unit\": \"cases\"},\n    {\"name\": \"input_tokens_baseline\", \"value\": 10800, \"unit\": \"tokens\"},\n    {\"name\": \"input_tokens_candidate\", \"value\": 5400, \"unit\": \"tokens\"},\n    {\"name\": \"input_tokens_reduction_percent\", \"value\": 50.0, \"unit\": \"percent\"},\n    {\"name\": \"tool_calls_baseline\", \"value\": 24, \"unit\": \"calls\"},\n    {\"name\": \"tool_calls_candidate\", \"value\": 12, \"unit\": \"calls\"},\n    {\"name\": \"tool_calls_reduction_percent\", \"value\": 50.0, \"unit\": \"percent\"},\n    {\"name\": \"output_tokens_baseline\", \"value\": 600, \"unit\": \"tokens\"},\n    {\"name\": \"output_tokens_candidate\", \"value\": 600, \"unit\": \"tokens\"},\n    {\"name\": \"matched_cases\", \"value\": 12, \"unit\": \"cases\"}\n  ],\n  \"next_action\": \"If you want this check on every change, I can add a CI gate (a runproof-policy.json + runproof compare step). Want me to draft it?\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2948,
+    "eval_count": 366
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": null
+}

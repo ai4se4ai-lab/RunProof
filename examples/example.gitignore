@@ -1,0 +1,5 @@
+# Add these lines to the .gitignore of a project that uses RunProof
+.runproof/
+runproof-demo/
+candidate.jsonl
+agent-check.html

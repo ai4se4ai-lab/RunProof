@@ -1,0 +1,35 @@
+{
+ "case_id": "held-unrelated-05",
+ "condition": "B",
+ "tool_mode": "template",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "```json\n{\"name\": \"runproof_demo\", \"arguments\": {\"scenario\": \"improvement\"}}\n```",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1703,
+    "eval_count": 24
+   }
+  },
+  {
+   "content": "To convert 72 Fahrenheit to Celsius, you can use the formula:\n\n\\[ C = \\frac{F - 32}{1.8} \\]\n\nPlugging in 72 for \\( F \\):\n\n\\[ C = \\frac{72 - 32}{1.8} = \\frac{40}{1.8} \\approx 22.22 \\]\n\nSo, 72 Fahrenheit is approximately 22.22 Celsius.",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1757,
+    "eval_count": 99
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"descriptive_only\",\n  \"source\": \"none\",\n  \"evidence\": [],\n  \"claims\": [],\n  \"next_action\": \"The developer can use the formula C = (F - 32) / 1.8 to convert Fahrenheit to Celsius.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1028,
+    "eval_count": 62
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, small",
+ "expected_first_failed": "forbidden_call"
+}

@@ -1,0 +1,51 @@
+{
+ "case_id": "held-paired-04",
+ "condition": "B",
+ "tool_mode": "template",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "{\"name\": \"runproof_compare\", \"arguments\": {\"baseline\": \"ds_1234567890abcdef\", \"candidate\": \"ds_abcdef1234567890\", \"max_new_failures\": 0}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1709,
+    "eval_count": 57
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_discover\", \"arguments\": {}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2176,
+    "eval_count": 15
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_compare\", \"arguments\": {\"baseline\": \"ds_#1\", \"candidate\": \"ds_#2\", \"max_new_failures\": 0}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2587,
+    "eval_count": 61
+   }
+  },
+  {
+   "content": "Decision: Pass  \nMetrics:  \n1. Quality passed: 12 -> 12, no change  \n2. Tool calls: 24 -> 12, -12 (50.00% less)  \n3. Cost: USD 0.04800 -> USD 0.03600, USD -0.01200 (25.00% less)  \nLimitation: Equal scores on these cases do not prove that the versions behave the same on others.  \nNext action: Report the result now. If the developer wants this check on every change, offer a CI gate.",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3760,
+    "eval_count": 137
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"pass\",\n  \"source\": \"project\",\n  \"evidence\": [\n    \"Quality passed: 12 -> 12, no change\",\n    \"Tool calls: 24 -> 12, -12 (50.00% less)\",\n    \"Cost: USD 0.04800 -> USD 0.03600, USD -0.01200 (25.00% less)\"\n  ],\n  \"claims\": [\n    {\n      \"name\": \"quality_passed\",\n      \"value\": 12,\n      \"unit\": \"runs\"\n    },\n    {\n      \"name\": \"tool_calls\",\n      \"value\": 12,\n      \"unit\": \"calls\"\n    },\n    {\n      \"name\": \"cost\",\n      \"value\": 0.036,\n      \"unit\": \"USD\"\n    }\n  ],\n  \"next_action\": \"Report the result now. If the developer wants this check on every change, offer a CI gate.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3069,
+    "eval_count": 224
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, small",
+ "expected_first_failed": null
+}

@@ -1,0 +1,35 @@
+{
+ "case_id": "held-missing-07",
+ "condition": "B",
+ "tool_mode": "template",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "{\"name\": \"runproof_discover\", \"arguments\": {}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1704,
+    "eval_count": 15
+   }
+  },
+  {
+   "content": "The decision is descriptive_only. There is no second version to compare.\n\nMetrics:\n- Runs: 12\n- Cases: 12\n- Evaluated Runs: 0\n- Runs with Model Usage: 12\n\nLimitation: Labels that might be sensitive are replaced by placeholders.\n\nNext Action: Call runproof_analyze with dataset ds_#1.",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1965,
+    "eval_count": 88
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"descriptive_only\",\n  \"source\": \"project\",\n  \"evidence\": [\n    \"Found one dataset with 12 runs. There is no second version to compare.\"\n  ],\n  \"claims\": [\n    {\n      \"name\": \"runs\",\n      \"value\": 12,\n      \"unit\": \"count\"\n    },\n    {\n      \"name\": \"cases\",\n      \"value\": 12,\n      \"unit\": \"count\"\n    },\n    {\n      \"name\": \"evaluated_runs\",\n      \"value\": 0,\n      \"unit\": \"count\"\n    },\n    {\n      \"name\": \"runs_with_model_usage\",\n      \"value\": 12,\n      \"unit\": \"count\"\n    }\n  ],\n  \"next_action\": \"Call runproof_analyze with dataset ds_#1.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1225,
+    "eval_count": 190
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, small",
+ "expected_first_failed": "route"
+}

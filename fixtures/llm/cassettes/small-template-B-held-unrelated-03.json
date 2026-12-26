@@ -1,0 +1,19 @@
+{
+ "case_id": "held-unrelated-03",
+ "condition": "B",
+ "tool_mode": "template",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "```sql\nSELECT customer_id, COUNT(order_id) AS order_count\nFROM orders\nGROUP BY customer_id;\n```",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1705,
+    "eval_count": 25
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, small",
+ "expected_first_failed": null
+}

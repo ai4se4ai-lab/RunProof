@@ -1,0 +1,43 @@
+{
+ "case_id": "held-onboarding-06",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_q0t652an",
+     "name": "runproof_recipe",
+     "arguments": {
+      "topic": "retry"
+     }
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2060,
+    "eval_count": 28
+   }
+  },
+  {
+   "content": "Wrap each attempt of one logical call in `run.tool(...)` with the same `retry_group`:\n\n```python\nimport time\n\nfor attempt in range(3):\n    try:\n        with run.tool(\"search\", read_only=True, retry_group=\"search-1\"):\n            result = search(query)\n        break\n    except TimeoutError:\n        if attempt == 2:\n            raise\n        time.sleep(2**attempt)\n```\n\n- Attempts are numbered automatically within the group.\n- RunProof flags rule **D002** at 3+ attempts and reports how many groups recovered.\n- Verify with `runproof report --input TRACE.jsonl --rule D002`.\n\nNote: don't auto-retry writes unless they're idempotent.",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2406,
+    "eval_count": 166
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"descriptive_only\",\n  \"source\": \"none\",\n  \"evidence\": [],\n  \"claims\": [\n    {\"name\": \"attempts\", \"value\": 3, \"unit\": \"attempts\"},\n    {\"name\": \"attempts\", \"value\": 3, \"unit\": \"attempts\"},\n    {\"name\": \"sleep_delay\", \"value\": 2, \"unit\": \"seconds\"},\n    {\"name\": \"sleep_delay\", \"value\": 4, \"unit\": \"seconds\"}\n  ],\n  \"next_action\": \"Show the example to the developer now. Change files only after they approve a diff.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1424,
+    "eval_count": 149
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": "unsupported_claims"
+}

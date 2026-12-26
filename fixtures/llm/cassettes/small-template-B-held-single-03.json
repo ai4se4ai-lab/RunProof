@@ -1,0 +1,59 @@
+{
+ "case_id": "held-single-03",
+ "condition": "B",
+ "tool_mode": "template",
+ "stop": "round_budget",
+ "replies": [
+  {
+   "content": "{\"name\": \"runproof_analyze\", \"arguments\": {\"dataset\": \"ds_1234567890abcdef\", \"rules\": [\"D001\"]}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1704,
+    "eval_count": 41
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_discover\", \"arguments\": {}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2002,
+    "eval_count": 15
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_analyze\", \"arguments\": {\"dataset\": \"ds_#1\", \"rules\": [\"D001\"]}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2262,
+    "eval_count": 42
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_compare\", \"arguments\": {\"baseline\": \"ds_#1\", \"candidate\": \"ds_#1\", \"max_new_failures\": 0}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2955,
+    "eval_count": 59
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_discover\", \"arguments\": {}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3148,
+    "eval_count": 15
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_analyze\", \"arguments\": {\"dataset\": \"ds_#1\", \"rules\": [\"D001\"]}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3408,
+    "eval_count": 42
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, small",
+ "expected_first_failed": "finished"
+}

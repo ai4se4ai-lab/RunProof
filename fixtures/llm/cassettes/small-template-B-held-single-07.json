@@ -1,0 +1,19 @@
+{
+ "case_id": "held-single-07",
+ "condition": "B",
+ "tool_mode": "template",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "To identify what is making your agent slow, I'll need to analyze the recorded traces. Let's start by listing the recorded agent runs for this session.\n\n{\"name\": \"runproof_discover\", \"arguments\": {}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1701,
+    "eval_count": 46
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, small",
+ "expected_first_failed": "route"
+}

@@ -1,0 +1,35 @@
+{
+ "case_id": "held-onboarding-02",
+ "condition": "B",
+ "tool_mode": "template",
+ "stop": "repeated_call",
+ "replies": [
+  {
+   "content": "{\n  \"name\": \"runproof_recipe\",\n  \"arguments\": {\n    \"topic\": \"usage\"\n  }\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1713,
+    "eval_count": 26
+   }
+  },
+  {
+   "content": "{\n  \"name\": \"runproof_recipe\",\n  \"arguments\": {\n    \"topic\": \"usage\"\n  }\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2176,
+    "eval_count": 26
+   }
+  },
+  {
+   "content": "{\n  \"name\": \"runproof_recipe\",\n  \"arguments\": {\n    \"topic\": \"usage\"\n  }\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2639,
+    "eval_count": 26
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, small",
+ "expected_first_failed": "finished"
+}

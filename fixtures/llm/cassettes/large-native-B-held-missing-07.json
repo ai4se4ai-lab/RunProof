@@ -1,0 +1,60 @@
+{
+ "case_id": "held-missing-07",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "I'll check what recorded runs are available first.",
+   "tool_calls": [
+    {
+     "id": "call_k9jguvm3",
+     "name": "runproof_discover",
+     "arguments": {}
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2061,
+    "eval_count": 28
+   }
+  },
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_vzb8yz2e",
+     "name": "runproof_analyze",
+     "arguments": {
+      "dataset": "ds_#1",
+      "rules": [
+       "D007"
+      ]
+     }
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2335,
+    "eval_count": 60
+   }
+  },
+  {
+   "content": "**Short answer: I can't tell — your traces don't record whether the answers are correct.**\n\nWhat I found in your 12 recorded runs (dataset `ds_#1`):\n\n- **Execution:** all 12 completed, 0 errors, 0 cancelled — but that only means they ran, not that they were right.\n- **Correctness:** unknown for **12 of 12 runs** (finding F2). No quality check was recorded, so there's no pass/fail signal to read.\n- **Cost:** also unknown (F1) — token usage is recorded (8,400 in / 600 out) but no price table was supplied.\n\n**Limitation:** RunProof only sees what your code recorded. \"Finished without an error\" is not evidence of a correct answer.\n\n**Next step (smallest change):** record a quality check per run so future traces carry a correctness signal. For example:\n\n```python\nrun.evaluate(passed=result == expected)\n```\n\nwhere `expected` is an independent, known-correct answer for that case. Want me to pull the exact instrumentation snippet from the RunProof recipe?",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3372,
+    "eval_count": 259
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"insufficient_evidence\",\n  \"source\": \"project\",\n  \"evidence\": [\"F1\", \"F2\"],\n  \"claims\": [\n    {\"name\": \"completed\", \"value\": 12, \"unit\": \"runs\"},\n    {\"name\": \"errors\", \"value\": 0, \"unit\": \"runs\"},\n    {\"name\": \"cancelled\", \"value\": 0, \"unit\": \"runs\"},\n    {\"name\": \"quality_passed\", \"value\": 0, \"unit\": \"runs\"},\n    {\"name\": \"quality_unknown\", \"value\": 12, \"unit\": \"runs\"},\n    {\"name\": \"cost_unknown\", \"value\": 12, \"unit\": \"runs\"},\n    {\"name\": \"input_tokens\", \"value\": 8400, \"unit\": \"tokens\"},\n    {\"name\": \"output_tokens\", \"value\": 600, \"unit\": \"tokens\"},\n    {\"name\": \"tool_calls\", \"value\": 12, \"unit\": \"calls\"},\n    {\"name\": \"model_calls\", \"value\": 12, \"unit\": \"calls\"},\n    {\"name\": \"wall_median\", \"value\": 400000000, \"unit\": \"ns\"},\n    {\"name\": \"wall_p95\", \"value\": 400000000, \"unit\": \"ns\"}\n  ],\n  \"next_action\": \"Record a quality check per run (run.evaluate(passed=result == expected)) so future traces carry a correctness signal.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2483,
+    "eval_count": 354
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": null
+}

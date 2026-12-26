@@ -1,0 +1,57 @@
+{
+ "case_id": "held-missing-08",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_822vlgmb",
+     "name": "runproof_discover",
+     "arguments": {}
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2060,
+    "eval_count": 17
+   }
+  },
+  {
+   "content": "No RunProof traces were found in your project yet, so I can't compare two versions.\n\n**What's missing:** Your agent needs to record its runs (tool calls, timings, token usage, pass/fail per case) into the approved trace folder. Without at least one baseline and one candidate dataset, there's nothing to compare.\n\n**Smallest next step:** Add the RunProof instrumentation decorator to your agent's entry point. Want me to show you the short diff?",
+   "tool_calls": [
+    {
+     "id": "call_5w2vyq26",
+     "name": "runproof_recipe",
+     "arguments": {
+      "topic": "instrumentation"
+     }
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2229,
+    "eval_count": 128
+   }
+  },
+  {
+   "content": "Here's the minimal change to start recording traces:\n\n```python\nfrom runproof import monitor\n\n@monitor(project=\"support\")\ndef answer(order_id: str) -> str:\n    ...\n```\n\nRun your agent once, then traces land in `.runproof/support.jsonl`. To also capture tool calls and token usage:\n\n```python\nfrom runproof import current_run\n\nwith current_run().tool(\"lookup\", read_only=True, operation_key=order_id):\n    record = lookup(order_id)\n```\n\n**Limitation:** This records execution (timings, tool calls, errors) but not task correctness. For a meaningful version comparison you'll also want a quality check (pass/fail per case) — I can show that recipe too.\n\n**Next action:** Add the decorator, run both versions of your agent, then come back and I'll run the comparison. Want the quality-check recipe as well?",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2732,
+    "eval_count": 191
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"descriptive_only\",\n  \"source\": \"none\",\n  \"evidence\": [],\n  \"claims\": [],\n  \"next_action\": \"Add the instrumentation decorator, run both versions of the agent, then request a comparison.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1775,
+    "eval_count": 60
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": null
+}

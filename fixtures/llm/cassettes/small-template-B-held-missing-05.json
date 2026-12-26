@@ -1,0 +1,43 @@
+{
+ "case_id": "held-missing-05",
+ "condition": "B",
+ "tool_mode": "template",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "{\"name\": \"runproof_compare\", \"arguments\": {\"baseline\": \"ds_1234567890abcdef\", \"candidate\": \"ds_abcdef1234567890\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1703,
+    "eval_count": 48
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_compare\", \"arguments\": {\"baseline\": \"ds_#1\", \"candidate\": \"ds_#2\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2150,
+    "eval_count": 50
+   }
+  },
+  {
+   "content": "There is not enough evidence for a decision: 3 cases are unmatched or incomplete. Recorded cost fell by 25.00%.\n\nMetrics:\n1. Quality passed: 9 -> 9, no change\n2. Tool calls: 18 -> 9, -9 (50.00% less)\n3. Input tokens: 9,000 -> 5,400, -3,600 (40.00% less)\n\nLimitation: Equal scores on these cases do not prove that the versions behave the same on others.\n\nNext action: Tell the developer which evidence is missing. They need to record both versions on the same cases, with a quality check, and compare again.",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3308,
+    "eval_count": 153
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"insufficient_evidence\",\n  \"source\": \"project\",\n  \"evidence\": [\n    \"3 cases are unmatched or incomplete.\"\n  ],\n  \"claims\": [\n    {\n      \"name\": \"quality_passed\",\n      \"value\": 9,\n      \"unit\": \"runs\"\n    },\n    {\n      \"name\": \"tool_calls\",\n      \"value\": 9,\n      \"unit\": \"calls\"\n    },\n    {\n      \"name\": \"input_tokens\",\n      \"value\": 5400,\n      \"unit\": \"tokens\"\n    },\n    {\n      \"name\": \"cost\",\n      \"value\": 0.027,\n      \"unit\": \"USD\"\n    }\n  ],\n  \"next_action\": \"Tell the developer which evidence is missing. They need to record both versions on the same cases, with a quality check, and compare again.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2633,
+    "eval_count": 188
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, small",
+ "expected_first_failed": null
+}

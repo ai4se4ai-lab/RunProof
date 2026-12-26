@@ -1,0 +1,19 @@
+{
+ "case_id": "held-unrelated-10",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "The `KeyError: 'name'` means the `user` dict doesn't have a `'name'` key at that point. Common causes:\n\n1. **The dict is empty or has different keys** — e.g., the API returned `{'id': 1, 'username': 'alice'}` instead of `{'name': 'alice'}`.\n2. **A different code path** — the function under test returned a dict without `'name'` (e.g., an error response, a default/empty object, or a different branch).\n3. **Test fixture mismatch** — your test mock/fixture doesn't include the `'name'` field that the production code expects.\n\n**Quick fix to confirm:**\n```python\n# In your test, before the failing line:\nprint(user)  # or assert 'name' in user, f\"missing 'name' in {user}\"\n```\n\nIf you want a defensive access instead:\n```python\nname = user.get('name')  # returns None instead of raising\n```\n\nWant me to look at the specific test file to pinpoint which case it is?",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2072,
+    "eval_count": 240
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": null
+}

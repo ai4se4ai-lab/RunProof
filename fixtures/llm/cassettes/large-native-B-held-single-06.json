@@ -1,0 +1,79 @@
+{
+ "case_id": "held-single-06",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_y8ltv1ns",
+     "name": "runproof_discover",
+     "arguments": {}
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2065,
+    "eval_count": 17
+   }
+  },
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_93lv25iq",
+     "name": "runproof_analyze",
+     "arguments": {
+      "dataset": "ds_#1",
+      "rules": [
+       "D004",
+       "D002",
+       "D003"
+      ]
+     }
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2335,
+    "eval_count": 75
+   }
+  },
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_1tbaal1j",
+     "name": "runproof_evidence",
+     "arguments": {
+      "result": "rs_#1",
+      "reference": "F1"
+     }
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 3685,
+    "eval_count": 57
+   }
+  },
+  {
+   "content": "**The timeouts are all in `fetch_ticket`** — that's the operation timing out, not the model.\n\nFrom the 12 recorded runs (dataset `ds_#1`):\n\n- **F1 (high):** `fetch_ticket` failed in **15 of 27 finished calls (55.6%)**, all `TimeoutError`, across 5 runs.\n- **F2 (medium):** 5 of 12 retry groups needed **3+ attempts** (20 attempts total); all 5 eventually recovered, 0 exhausted.\n- Each failed attempt is fast (~5 ms) — so these are immediate timeout rejections, not slow hangs. The agent then retries until one succeeds.\n\n**Limitation:** traces record error class names only, not the underlying cause (network, auth, server-side). A call erroring doesn't mean the final answer was wrong — all 12 runs still passed quality.\n\n**Next action:** reproduce the `fetch_ticket` timeout locally to see the actual cause, then cap attempts with backoff. Want me to pull a retry-handling recipe to sketch that change?",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 4580,
+    "eval_count": 251
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"descriptive_only\",\n  \"source\": \"project\",\n  \"evidence\": [\"F1\", \"F2\"],\n  \"claims\": [\n    {\"name\": \"runs_analyzed\", \"value\": 12, \"unit\": \"runs\"},\n    {\"name\": \"fetch_ticket_failed_calls\", \"value\": 15, \"unit\": \"calls\"},\n    {\"name\": \"fetch_ticket_finished_calls\", \"value\": 27, \"unit\": \"calls\"},\n    {\"name\": \"fetch_ticket_error_rate\", \"value\": 0.5556, \"unit\": \"fraction\"},\n    {\"name\": \"runs_with_fetch_ticket_error\", \"value\": 5, \"unit\": \"runs\"},\n    {\"name\": \"retry_groups_3plus_attempts\", \"value\": 5, \"unit\": \"retry groups\"},\n    {\"name\": \"retry_groups_total\", \"value\": 12, \"unit\": \"retry groups\"},\n    {\"name\": \"attempts_in_affected_groups\", \"value\": 20, \"unit\": \"calls\"},\n    {\"name\": \"groups_recovered\", \"value\": 5, \"unit\": \"groups\"},\n    {\"name\": \"groups_exhausted\", \"value\": 0, \"unit\": \"groups\"},\n    {\"name\": \"failed_attempt_duration\", \"value\": 5.0, \"unit\": \"ms\"},\n    {\"name\": \"quality_passed_runs\", \"value\": 12, \"unit\": \"runs\"}\n  ],\n  \"next_action\": \"Reproduce the fetch_ticket timeout locally to identify the underlying cause, then cap attempts with backoff.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3683,
+    "eval_count": 364
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": null
+}

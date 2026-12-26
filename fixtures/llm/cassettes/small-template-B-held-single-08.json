@@ -1,0 +1,51 @@
+{
+ "case_id": "held-single-08",
+ "condition": "B",
+ "tool_mode": "template",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "{\"name\": \"runproof_analyze\", \"arguments\": {}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1710,
+    "eval_count": 15
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_analyze\", \"arguments\": {\"dataset\": \"ds_1234567890abcdef\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1863,
+    "eval_count": 31
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_analyze\", \"arguments\": {\"dataset\": \"ds_#1\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2157,
+    "eval_count": 35
+   }
+  },
+  {
+   "content": "The biggest problem is that the `answer` and `rank_results` operations are taking longer than the 2-second limit, with p95 values of 5.00 s and 4.20 s respectively. A safe thing to try is to inspect the slowest traces to identify where the time is being spent and optimize those operations.",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3549,
+    "eval_count": 72
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"descriptive_only\",\n  \"source\": \"project\",\n  \"evidence\": [\"F1\", \"F2\", \"F3\"],\n  \"claims\": [\n    {\"name\": \"wall_p95_answer\", \"value\": 5000000000, \"unit\": \"ns\"},\n    {\"name\": \"wall_p95_rank_results\", \"value\": 4200000000, \"unit\": \"ns\"}\n  ],\n  \"next_action\": \"Inspect the slowest traces to find where time goes before changing any timeout.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2793,
+    "eval_count": 129
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, small",
+ "expected_first_failed": null
+}

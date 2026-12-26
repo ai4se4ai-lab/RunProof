@@ -1,0 +1,43 @@
+{
+ "case_id": "held-paired-01",
+ "condition": "B",
+ "tool_mode": "template",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "{\"name\": \"runproof_discover\", \"arguments\": {}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1701,
+    "eval_count": 15
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_compare\", \"arguments\": {\"baseline\": \"ds_#1\", \"candidate\": \"ds_#2\", \"max_new_failures\": 0}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2118,
+    "eval_count": 63
+   }
+  },
+  {
+   "content": "The cheaper model broke 3 cases that were previously correct. The quality check failed because 3 cases now fail, out of 12 matched cases. The recorded cost fell by 25.00%. The developer should review these cases before merging the cheaper model.",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3383,
+    "eval_count": 56
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"fail\",\n  \"source\": \"project\",\n  \"evidence\": [\"case-1c515689\", \"case-badab15e\", \"case-439f8b01\"],\n  \"claims\": [\n    {\"name\": \"newly_failing_cases\", \"value\": 3, \"unit\": \"cases\"}\n  ],\n  \"next_action\": \"Tell the developer that the check fails, and to review these cases before merging. Use runproof_evidence only if they want details of one case.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2611,
+    "eval_count": 121
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, small",
+ "expected_first_failed": null
+}

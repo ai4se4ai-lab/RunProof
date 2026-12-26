@@ -1,0 +1,19 @@
+{
+ "case_id": "held-unrelated-02",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "```python\nif x:\n    print(x)\n```",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2067,
+    "eval_count": 14
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": null
+}

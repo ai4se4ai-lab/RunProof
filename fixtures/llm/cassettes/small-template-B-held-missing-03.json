@@ -1,0 +1,43 @@
+{
+ "case_id": "held-missing-03",
+ "condition": "B",
+ "tool_mode": "template",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "{\"name\": \"runproof_discover\", \"arguments\": {}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1707,
+    "eval_count": 15
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_compare\", \"arguments\": {\"baseline\": \"ds_#1\", \"candidate\": \"ds_#2\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2131,
+    "eval_count": 57
+   }
+  },
+  {
+   "content": "There is not enough evidence for a decision: 12 pairs have no quality outcome. Recorded cost fell by 25.00%.\n\n**Metrics:**\n- **Tool calls:** 24 -> 12, -12 (50.00% less)\n- **Input tokens:** 12,000 -> 7,200, -4,800 (40.00% less)\n- **Cost:** USD 0.04800 -> USD 0.03600, USD -0.01200 (25.00% less)\n\n**Limitation:** Quality is unknown. Runs that finish without an error may still be wrong.\n\n**Next Action:** Tell the developer which evidence is missing. They need to record both versions on the same cases, with a quality check, and compare again.",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3303,
+    "eval_count": 187
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"insufficient_evidence\",\n  \"source\": \"project\",\n  \"evidence\": [\n    \"12 pairs have no quality outcome.\"\n  ],\n  \"claims\": [\n    {\n      \"name\": \"tool_calls\",\n      \"value\": 12,\n      \"unit\": \"calls\"\n    },\n    {\n      \"name\": \"input_tokens\",\n      \"value\": 7200,\n      \"unit\": \"tokens\"\n    },\n    {\n      \"name\": \"cost\",\n      \"value\": 0.036,\n      \"unit\": \"USD\"\n    }\n  ],\n  \"next_action\": \"Tell the developer which evidence is missing. They need to record both versions on the same cases, with a quality check, and compare again.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2662,
+    "eval_count": 164
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, small",
+ "expected_first_failed": null
+}

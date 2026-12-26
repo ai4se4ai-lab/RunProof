@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "record_type": "run",
+  "run_id": "1796aabab2f82aef2ca58918360d5e6d",
+  "project": "support",
+  "name": "answer",
+  "case_id": "case-001",
+  "repetition_id": null,
+  "variant": "baseline",
+  "started_at": "2026-12-26T05:35:41.781863Z",
+  "duration_ns": 1250000,
+  "status": "ok",
+  "error_class": null,
+  "quality": {
+    "passed": true,
+    "evaluator": "exact-match"
+  },
+  "truncated": false,
+  "dropped_spans": 0,
+  "incomplete_spans": 0,
+  "synthetic": false,
+  "sdk_version": "0.1.0",
+  "spans": [
+    {
+      "span_id": "109362bef854c631",
+      "parent_id": null,
+      "name": "lookup_order",
+      "kind": "tool",
+      "start_offset_ns": 250000,
+      "duration_ns": 250000,
+      "status": "ok",
+      "error_class": null,
+      "tool": {
+        "read_only": true,
+        "operation": 1,
+        "retry_group": null,
+        "attempt": null
+      }
+    },
+    {
+      "span_id": "5f7effc525bd3c89",
+      "parent_id": null,
+      "name": "example-model",
+      "kind": "model",
+      "start_offset_ns": 750000,
+      "duration_ns": 250000,
+      "status": "ok",
+      "error_class": null,
+      "model": {
+        "model": "example-model",
+        "provider": "example",
+        "input_tokens": 200,
+        "output_tokens": 40,
+        "cached_input_tokens": null,
+        "cache_write_tokens": null,
+        "usage_source": "provider",
+        "charge": null,
+        "charge_currency": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+ "case_id": "held-single-07",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_f2slpfgj",
+     "name": "runproof_discover",
+     "arguments": {}
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2058,
+    "eval_count": 17
+   }
+  },
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_k4mdfd0w",
+     "name": "runproof_analyze",
+     "arguments": {
+      "dataset": "ds_#1",
+      "rules": [
+       "D001",
+       "D002",
+       "D003",
+       "D004",
+       "D005",
+       "D006",
+       "D007"
+      ]
+     }
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2324,
+    "eval_count": 97
+   }
+  },
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_j7gircmh",
+     "name": "runproof_evidence",
+     "arguments": {
+      "result": "rs_#1",
+      "reference": "F1"
+     }
+    },
+    {
+     "id": "call_nxrmpclt",
+     "name": "runproof_evidence",
+     "arguments": {
+      "result": "rs_#1",
+      "reference": "F2"
+     }
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 3774,
+    "eval_count": 112
+   }
+  },
+  {
+   "content": "**Decision:** Your agent's slowness comes from the `rank_results` tool call, not the model.\n\n**Measurements (24 runs, all completed, 0 errors):**\n\n1. **`rank_results` is the bottleneck** — median 900 ms, p95 **4.20 s** (F2). In the slowest runs it takes 4,200 ms while the model call is only 300 ms.\n2. **`answer` (overall run) p95 is 5.00 s** (F1) — consistent with `rank_results` dominating the wall time.\n3. **Model calls are fast** — 300 ms each, 700 input / 50 output tokens per call. Not the problem.\n\n**Limitation:** Timings depend on machine load and network; nested/parallel spans overlap so span times don't add up to run time. Also, cost is unknown (no price table recorded) — that's an instrumentation gap, not a performance issue.\n\n**Next action:** Inspect what `rank_results` is doing in the 4.2 s runs — likely a large result set, a slow backend, or missing caching. Reproduce one of those cases locally (e.g. run `000cf0840000`) to see its inputs and profile the call.",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 4948,
+    "eval_count": 297
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"descriptive_only\",\n  \"source\": \"project\",\n  \"evidence\": [\"F1\", \"F2\"],\n  \"claims\": [\n    {\"name\": \"rank_results median\", \"value\": 900, \"unit\": \"ms\"},\n    {\"name\": \"rank_results p95\", \"value\": 4200, \"unit\": \"ms\"},\n    {\"name\": \"answer p95\", \"value\": 5000, \"unit\": \"ms\"},\n    {\"name\": \"model call duration\", \"value\": 300, \"unit\": \"ms\"},\n    {\"name\": \"model input tokens per call\", \"value\": 700, \"unit\": \"tokens\"},\n    {\"name\": \"model output tokens per call\", \"value\": 50, \"unit\": \"tokens\"},\n    {\"name\": \"completed runs\", \"value\": 24, \"unit\": \"runs\"},\n    {\"name\": \"errors\", \"value\": 0, \"unit\": \"runs\"}\n  ],\n  \"next_action\": \"Reproduce one of the slow rank_results runs (e.g. 000cf0840000) locally to profile the call.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 4097,
+    "eval_count": 279
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": null
+}

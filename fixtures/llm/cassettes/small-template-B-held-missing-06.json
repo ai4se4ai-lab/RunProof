@@ -1,0 +1,51 @@
+{
+ "case_id": "held-missing-06",
+ "condition": "B",
+ "tool_mode": "template",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "{\"name\": \"runproof_compare\", \"arguments\": {\"baseline\": \"ds_1234567890abcdef\", \"candidate\": \"ds_abcdef1234567890\", \"max_new_failures\": 0}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1709,
+    "eval_count": 57
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_discover\", \"arguments\": {}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2179,
+    "eval_count": 15
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_compare\", \"arguments\": {\"baseline\": \"ds_#1\", \"candidate\": \"ds_#2\", \"max_new_failures\": 0}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2593,
+    "eval_count": 62
+   }
+  },
+  {
+   "content": "The candidate agent has no newly failing cases in the 12 matched cases. The cost change is unknown. The candidate agent made 50% fewer tool calls and 50% fewer input tokens compared to the baseline. The run time remained the same.",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3721,
+    "eval_count": 54
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"descriptive_only\",\n  \"source\": \"project\",\n  \"evidence\": [\n    \"The candidate agent has no newly failing cases in the 12 matched cases.\",\n    \"The cost change is unknown.\",\n    \"The candidate agent made 50% fewer tool calls and 50% fewer input tokens compared to the baseline.\",\n    \"The run time remained the same.\"\n  ],\n  \"claims\": [\n    {\n      \"name\": \"newly_failing_cases\",\n      \"value\": 0,\n      \"unit\": \"cases\"\n    },\n    {\n      \"name\": \"tool_calls_reduction\",\n      \"value\": 50,\n      \"unit\": \"%\"\n    },\n    {\n      \"name\": \"input_tokens_reduction\",\n      \"value\": 50,\n      \"unit\": \"%\"\n    },\n    {\n      \"name\": \"run_time_change\",\n      \"value\": 0,\n      \"unit\": \"ms\"\n    }\n  ],\n  \"next_action\": \"Report the result now. If the developer wants this check on every change, offer a CI gate.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2947,
+    "eval_count": 231
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, small",
+ "expected_first_failed": null
+}

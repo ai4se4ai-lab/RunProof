@@ -1,0 +1,43 @@
+{
+ "case_id": "held-missing-01",
+ "condition": "B",
+ "tool_mode": "template",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "{\"name\": \"runproof_discover\", \"arguments\": {}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1707,
+    "eval_count": 15
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_compare\", \"arguments\": {\"baseline\": \"ds_#1\", \"candidate\": \"ds_#3\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2290,
+    "eval_count": 52
+   }
+  },
+  {
+   "content": "The new version of your agent is cheaper than the previous release. The candidate has no newly failing cases in 12 matched cases. Recorded cost fell by 25.00%.",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3455,
+    "eval_count": 39
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"pass\",\n  \"source\": \"project\",\n  \"evidence\": [\n    \"The candidate has no newly failing cases in 12 matched cases.\",\n    \"Recorded cost fell by 25.00%\"\n  ],\n  \"claims\": [\n    {\n      \"name\": \"cost\",\n      \"value\": 0.036,\n      \"unit\": \"USD\"\n    }\n  ],\n  \"next_action\": \"Report the result now. If the developer wants this check on every change, offer a CI gate.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2666,
+    "eval_count": 117
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, small",
+ "expected_first_failed": "decision"
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "runproof",
+  "version": "0.1.0",
+  "description": "Compare AI agent versions, find repeated tool calls and add regression checks from local traces.",
+  "author": {
+    "name": "SRVMIND"
+  },
+  "repository": "https://github.com/ai4se4ai-lab/RunProof",
+  "license": "Apache-2.0",
+  "keywords": [
+    "ai-agents",
+    "evaluation",
+    "regression-testing"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+ "case_id": "held-onboarding-04",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_g8hzaxyw",
+     "name": "runproof_discover",
+     "arguments": {}
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2063,
+    "eval_count": 17
+   }
+  },
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_sohjqr58",
+     "name": "runproof_recipe",
+     "arguments": {
+      "topic": "ci"
+     }
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2232,
+    "eval_count": 28
+   }
+  },
+  {
+   "content": "I checked the approved trace folders first: **no RunProof traces are recorded yet**, so I can't verify your specific regression or gate it against real data. Here's the smallest path to a CI gate that catches it again:\n\n**1. Record traces (prerequisite)**\nYour agent needs to emit RunProof traces (baseline + candidate). If you don't have instrumentation yet, I can give you the decorator recipe.\n\n**2. Commit a policy + baseline**\n```bash\nrunproof policy init --dry-run   # review, then --apply\n# commit runproof-policy.json\n# keep a reviewed baseline.jsonl from sanitized cases\n```\n\n**3. Add the CI step**\n```bash\nrunproof compare baseline.jsonl candidate.jsonl --policy runproof-policy.json\n```\nExit codes: `1` gate failed, `2` invalid input, `3` not enough evidence — **treat 3 as a failure, not a pass**.\n\n**Limitation:** this is general guidance, not a measurement of your agent — I have no traces to confirm the regression is covered.\n\n**Next action (pick one):**\n- Want the instrumentation recipe so your agent starts recording traces?\n- Or point me at where your agent's traces would live, and I'll re-run discovery and set up the compare against your actual baseline/candidate pair.",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2587,
+    "eval_count": 283
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"descriptive_only\",\n  \"source\": \"none\",\n  \"evidence\": [],\n  \"claims\": [],\n  \"next_action\": \"Provide instrumentation recipe or point to where the agent's traces live so discovery can be re-run against real data.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1722,
+    "eval_count": 65
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": null
+}

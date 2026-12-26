@@ -1,0 +1,19 @@
+{
+ "case_id": "held-unrelated-05",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "72 °F = **22.2 °C**\n\nFormula: (72 − 32) × 5/9 = 22.22…",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2060,
+    "eval_count": 38
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": null
+}

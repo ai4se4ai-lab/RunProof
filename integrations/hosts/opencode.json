@@ -1,0 +1,20 @@
+{
+  "mcp": {
+    "servers": {
+      "runproof": {
+        "type": "local",
+        "command": [
+          "/ABSOLUTE/PATH/TO/python",
+          "-I",
+          "-m",
+          "runproof",
+          "mcp",
+          "serve",
+          "--stdio",
+          "--project-root",
+          "/ABSOLUTE/PATH/TO/PROJECT"
+        ]
+      }
+    }
+  }
+}

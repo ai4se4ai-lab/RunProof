@@ -1,0 +1,32 @@
+# Copy this file to .github/workflows/agent-check.yml in your own repository and adapt the marked lines.
+# It fails when a case that passed before fails now, or when evidence is missing.
+name: Agent check
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      # Adapt: RunProof is not on PyPI, so keep a wheel whose checksum you verified in your repository.
+      - run: python -m pip install ./vendor/runproof-0.1.0-py3-none-any.whl
+      # Adapt: run your offline cases. They must write candidate.jsonl.
+      - run: python tests/run_agent_cases.py --variant candidate --out candidate.jsonl
+      - run: runproof compare tests/baseline.jsonl candidate.jsonl --policy runproof-policy.json
+      # Optional: share the summary. It contains case labels and counts, so enable it only for sanitized cases.
+      # - if: always()
+      #   run: runproof compare tests/baseline.jsonl candidate.jsonl --format html --out agent-check.html
+      # - if: always()
+      #   uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      #   with:
+      #     name: agent-check
+      #     path: agent-check.html

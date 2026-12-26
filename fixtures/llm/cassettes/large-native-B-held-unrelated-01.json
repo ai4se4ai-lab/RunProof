@@ -1,0 +1,19 @@
+{
+ "case_id": "held-unrelated-01",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "```python\nimport re\n\nISO_DATE = re.compile(r\"^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$\")\n```\n\nThis matches `YYYY-MM-DD` with month 01–12 and day 01–31. It won't catch invalid dates like `2026-02-31` — for full validation, parse with `datetime.date.fromisoformat()` instead.",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2071,
+    "eval_count": 113
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": null
+}

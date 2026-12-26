@@ -1,0 +1,14 @@
+[
+  {"case_id": "quote-01", "customer": "north", "parcel": 101, "weight_kg": 2, "zone": 1, "expected": "9 EUR"},
+  {"case_id": "quote-02", "customer": "north", "parcel": 102, "weight_kg": 3, "zone": 2, "expected": "17 EUR"},
+  {"case_id": "quote-03", "customer": "north", "parcel": 103, "weight_kg": 1, "zone": 3, "expected": "11 EUR"},
+  {"case_id": "quote-04", "customer": "south", "parcel": 201, "weight_kg": 4, "zone": 1, "expected": "13 EUR"},
+  {"case_id": "quote-05", "customer": "south", "parcel": 202, "weight_kg": 2, "zone": 2, "expected": "13 EUR"},
+  {"case_id": "quote-06", "customer": "south", "parcel": 103, "weight_kg": 5, "zone": 2, "expected": "25 EUR"},
+  {"case_id": "quote-07", "customer": "east", "parcel": 301, "weight_kg": 1, "zone": 1, "expected": "7 EUR"},
+  {"case_id": "quote-08", "customer": "east", "parcel": 302, "weight_kg": 6, "zone": 1, "expected": "17 EUR"},
+  {"case_id": "quote-09", "customer": "east", "parcel": 202, "weight_kg": 3, "zone": 3, "expected": "23 EUR"},
+  {"case_id": "quote-10", "customer": "west", "parcel": 401, "weight_kg": 2, "zone": 3, "expected": "17 EUR"},
+  {"case_id": "quote-11", "customer": "west", "parcel": 402, "weight_kg": 1, "zone": 2, "expected": "9 EUR"},
+  {"case_id": "quote-12", "customer": "west", "parcel": 403, "weight_kg": 4, "zone": 2, "expected": "21 EUR"}
+]

@@ -1,0 +1,26 @@
+# Raw traces and local registrations never belong in git
+.runproof/
+.runproof-lab/
+runproof-demo/
+*.runproof.jsonl
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+.coverage*
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local settings and secrets
+.env
+.env.*
+.DS_Store
+.idea/
+.vscode/

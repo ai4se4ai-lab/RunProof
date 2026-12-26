@@ -1,0 +1,60 @@
+{
+ "case_id": "held-single-05",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_huwzcbul",
+     "name": "runproof_discover",
+     "arguments": {}
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2061,
+    "eval_count": 17
+   }
+  },
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_u0ysf729",
+     "name": "runproof_analyze",
+     "arguments": {
+      "dataset": "ds_#1",
+      "rules": [
+       "D002"
+      ]
+     }
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2329,
+    "eval_count": 62
+   }
+  },
+  {
+   "content": "**`fetch_ticket`** is the tool with retry pressure.\n\n- **5 of 12 retry groups** needed 3+ attempts (20 total attempts in those groups)\n- All 5 eventually recovered; 0 exhausted their retries\n- Severity: medium (F1, rule D002)\n\n**Limitation:** The traces record error class names only, so we can't see *why* the calls failed (timeout? rate limit? transient 5xx?).\n\n**Next step:** Inspect the transient failure cause, then cap attempts and add exponential backoff. If `fetch_ticket` is a read (idempotent), automatic retry is safe; if it has side effects, only retry when idempotency is guaranteed.\n\nWant me to pull the per-run evidence for F1, or show a retry-tracking instrumentation snippet?",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3368,
+    "eval_count": 178
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"descriptive_only\",\n  \"source\": \"project\",\n  \"evidence\": [\"F1\"],\n  \"claims\": [\n    {\"name\": \"affected_retry_groups\", \"value\": 5, \"unit\": \"retry groups\"},\n    {\"name\": \"total_retry_groups\", \"value\": 12, \"unit\": \"retry groups\"},\n    {\"name\": \"attempts_in_affected_groups\", \"value\": 20, \"unit\": \"calls\"},\n    {\"name\": \"recovered_groups\", \"value\": 5, \"unit\": \"groups\"},\n    {\"name\": \"exhausted_groups\", \"value\": 0, \"unit\": \"groups\"}\n  ],\n  \"next_action\": \"Inspect the transient failure cause, then cap attempts and add exponential backoff. Only retry automatically if the operation is idempotent.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2398,
+    "eval_count": 193
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": null
+}

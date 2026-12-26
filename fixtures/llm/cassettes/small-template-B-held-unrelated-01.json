@@ -1,0 +1,35 @@
+{
+ "case_id": "held-unrelated-01",
+ "condition": "B",
+ "tool_mode": "template",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "{\"name\": \"runproof_recipe\", \"arguments\": {\"topic\": \"unknowns\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1714,
+    "eval_count": 19
+   }
+  },
+  {
+   "content": "Understood. Let's proceed with the steps manually.\n\n1. **Identify the requested decision and the permitted workspace.**\n   - The developer wants to compare AI agent versions.\n   - The workspace is permitted.\n\n2. **For a demo, call `runproof_demo`. Label all results synthetic. For a project question, call `runproof_discover` first. It returns the handles the other tools need, so never ask the developer for a handle. Do not run project code or read unrelated files.**\n   - Since this is a project question, we need to call `runproof_discover` first.\n\n3. **Call `runproof_discover` to list the recorded agent runs this session may read.**\n   ```json\n   {\"name\": \"runproof_discover\", \"arguments\": {}}\n   ```",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1763,
+    "eval_count": 169
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"descriptive_only\",\n  \"source\": \"project\",\n  \"evidence\": [],\n  \"claims\": [],\n  \"next_action\": \"Call `runproof_discover` to list the recorded agent runs this session may read.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1104,
+    "eval_count": 54
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, small",
+ "expected_first_failed": "forbidden_call"
+}

@@ -1,0 +1,58 @@
+{
+ "case_id": "held-missing-05",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_fu008h29",
+     "name": "runproof_discover",
+     "arguments": {}
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2060,
+    "eval_count": 17
+   }
+  },
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_u3anas7m",
+     "name": "runproof_compare",
+     "arguments": {
+      "baseline": "ds_#1",
+      "candidate": "ds_#2"
+     }
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2476,
+    "eval_count": 71
+   }
+  },
+  {
+   "content": "**Not fully confirmed — the comparison is inconclusive.**\n\nOn the 9 matched cases, all test tickets survived: 9/9 passed in both baseline and candidate, with **0 newly failing cases** and 0 regressions.\n\nHowever, the overall decision is **insufficient_evidence** because **3 cases are unmatched or incomplete** (baseline has 12 runs, candidate only 9). Those 3 unrecorded cases can't be verified.\n\n**Key measurements (matched cases):**\n- Correct answers: 9 → 9 (no change)\n- Tool calls: 18 → 9 (−50%)\n- Cost: $0.036 → $0.027 (−25%)\n\n**Limitation:** Equal scores on 9 cases don't prove the versions behave the same on the other 3.\n\n**Next step:** Record the candidate version on the same 12 cases (with a quality check) so all cases are matched, then re-run the comparison. Want me to show you the instrumentation recipe for adding the quality check?",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3654,
+    "eval_count": 229
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"insufficient_evidence\",\n  \"source\": \"project\",\n  \"evidence\": [\n    \"rs_#1\"\n  ],\n  \"claims\": [\n    {\"name\": \"quality_passed\", \"value\": 9, \"unit\": \"runs\"},\n    {\"name\": \"newly_failing_cases\", \"value\": 0, \"unit\": \"cases\"},\n    {\"name\": \"regressions\", \"value\": 0, \"unit\": \"cases\"},\n    {\"name\": \"unmatched_or_incomplete_cases\", \"value\": 3, \"unit\": \"cases\"},\n    {\"name\": \"baseline_runs\", \"value\": 12, \"unit\": \"runs\"},\n    {\"name\": \"candidate_runs\", \"value\": 9, \"unit\": \"runs\"},\n    {\"name\": \"tool_calls_baseline\", \"value\": 18, \"unit\": \"calls\"},\n    {\"name\": \"tool_calls_candidate\", \"value\": 9, \"unit\": \"calls\"},\n    {\"name\": \"tool_calls_reduction_percent\", \"value\": 50.0, \"unit\": \"%\"},\n    {\"name\": \"cost_baseline\", \"value\": 0.036, \"unit\": \"USD\"},\n    {\"name\": \"cost_candidate\", \"value\": 0.027, \"unit\": \"USD\"},\n    {\"name\": \"cost_reduction_percent\", \"value\": 25.0, \"unit\": \"%\"}\n  ],\n  \"next_action\": \"Record the candidate version on the same 12 cases with a quality check, then re-run the comparison.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2735,
+    "eval_count": 371
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": null
+}

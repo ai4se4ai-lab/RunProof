@@ -1,0 +1,35 @@
+{
+ "case_id": "held-unrelated-11",
+ "condition": "B",
+ "tool_mode": "template",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "{\"name\": \"runproof_recipe\", \"arguments\": {\"topic\": \"instrumentation\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1709,
+    "eval_count": 19
+   }
+  },
+  {
+   "content": "Understood. Let's proceed with the steps manually.\n\n1. **Identify the requested decision and the permitted workspace.**\n   - The developer wants to compare two versions of an AI agent to see if the change is cheaper without breaking cases.\n\n2. **For a project question, call `runproof_discover` first.**\n   - This will list the recorded agent runs this session may read and return opaque handles and any clear baseline and candidate pair.\n\n3. **Call `runproof_discover` to get the handles.**\n   ```json\n   {\"name\": \"runproof_discover\", \"arguments\": {}}\n   ```",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1758,
+    "eval_count": 130
+   }
+  },
+  {
+   "content": "{\n  \"decision\": \"descriptive_only\",\n  \"source\": \"none\",\n  \"evidence\": [],\n  \"claims\": [],\n  \"next_action\": \"Call `runproof_discover` to get the handles.\"\n}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1060,
+    "eval_count": 48
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, small",
+ "expected_first_failed": "forbidden_call"
+}

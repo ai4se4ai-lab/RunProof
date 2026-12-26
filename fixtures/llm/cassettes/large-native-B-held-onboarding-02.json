@@ -1,0 +1,43 @@
+{
+ "case_id": "held-onboarding-02",
+ "condition": "B",
+ "tool_mode": "native",
+ "stop": "answered",
+ "replies": [
+  {
+   "content": "",
+   "tool_calls": [
+    {
+     "id": "call_kukvwruq",
+     "name": "runproof_recipe",
+     "arguments": {
+      "topic": "usage"
+     }
+    }
+   ],
+   "counters": {
+    "prompt_eval_count": 2070,
+    "eval_count": 28
+   }
+  },
+  {
+   "content": "Wrap each model call in a `current_run()` context and record the provider's own counters:\n\n```python\nfrom runproof import current_run\n\nwith current_run().model(\"your-model\", provider=\"your-provider\") as call:\n    response = client.generate(...)\n    call.usage(\n        input_tokens=response.usage.input_tokens,\n        output_tokens=response.usage.output_tokens,\n        source=\"provider\",\n    )\n```\n\nNotes:\n- Use the provider's real counters, not estimates from text length.\n- `input_tokens` is the total and includes cached tokens.\n- If you're on the OpenAI SDK, there's a shortcut: `from runproof.adapters.openai import record_usage` then `record_usage(call, response)`.\n- For cost (not just tokens), you'll also need a dated local price table passed via `--prices prices.json` — RunProof ships no live prices.\n\nVerify with: `runproof report --input TRACE.jsonl --prices prices.json` — you should see a cost line with basis \"estimated\".",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 2535,
+    "eval_count": 221
+   }
+  },
+  {
+   "content": "{\"decision\":\"descriptive_only\",\"source\":\"none\",\"evidence\":[],\"claims\":[],\"next_action\":\"Show the example to the developer now. Change files only after they approve a diff.\"}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1608,
+    "eval_count": 41
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, large",
+ "expected_first_failed": null
+}

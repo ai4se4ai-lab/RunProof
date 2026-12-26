@@ -1,0 +1,25 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**Do not attach real traces.** Reproduce the problem with invented data. For a security problem, follow SECURITY.md instead."
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: What you did, what you expected and what you saw }
+    validations: { required: true }
+  - type: textarea
+    id: code
+    attributes: { label: Smallest synthetic example, render: python }
+    validations: { required: true }
+  - type: textarea
+    id: check
+    attributes: { label: Output of "runproof check", render: text }
+    validations: { required: true }
+  - type: checkboxes
+    attributes:
+      label: Privacy
+      options:
+        - label: This report contains no real traces, prompts, customer data or credentials
+          required: true

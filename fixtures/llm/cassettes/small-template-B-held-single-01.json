@@ -1,0 +1,59 @@
+{
+ "case_id": "held-single-01",
+ "condition": "B",
+ "tool_mode": "template",
+ "stop": "round_budget",
+ "replies": [
+  {
+   "content": "{\"name\": \"runproof_analyze\", \"arguments\": {\"dataset\": \"ds_1234567890abcdef\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1701,
+    "eval_count": 31
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_analyze\", \"arguments\": {\"dataset\": \"ds_#1\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 1993,
+    "eval_count": 34
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_evidence\", \"arguments\": {\"result\": \"rs_#1\", \"reference\": \"F1\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3136,
+    "eval_count": 41
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_recipe\", \"arguments\": {\"topic\": \"repeated_read\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 3949,
+    "eval_count": 20
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_demo\", \"arguments\": {\"scenario\": \"improvement\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 4348,
+    "eval_count": 20
+   }
+  },
+  {
+   "content": "{\"name\": \"runproof_demo\", \"arguments\": {\"scenario\": \"improvement\"}}",
+   "tool_calls": [],
+   "counters": {
+    "prompt_eval_count": 4398,
+    "eval_count": 20
+   }
+  }
+ ],
+ "seed": 11,
+ "origin": "live, small",
+ "expected_first_failed": "finished"
+}
