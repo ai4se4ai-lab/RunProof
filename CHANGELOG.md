@@ -16,3 +16,4 @@ First version.
 - OpenAI usage helper, LangGraph node decorator and OTLP/JSON importer
 - Read-only MCP server with six tools, one portable skill, and setup for eight coding assistants
 - Local model lab with deterministic, replay and live modes
+- Static website in `website/`, with a gate lab, assistant setup and recorded MCP replies

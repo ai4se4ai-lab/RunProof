@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RunProof: your agent got cheaper. Is it still right?</title>
+  <meta name="description" content="RunProof compares two versions of a Python AI agent on the same cases, offline, and fails the cheaper one if it broke an answer. Works with Claude Code, Codex, Gemini CLI and more.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Your agent got cheaper. Is it still right?">
+  <meta property="og:description" content="Compare two versions of a Python AI agent on the same cases, offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://ai4se4ai-lab.github.io/RunProof/assets/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./theme.js"></script>
+  <script src="./data.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="#main"><img src="./favicon.svg" alt="" width="28" height="28">RunProof</a>
+      <nav aria-label="Main">
+        <a href="#why">Why</a>
+        <a href="#gate">Try the gate</a>
+        <a href="#assistants">Assistants</a>
+        <a href="#tools">MCP and skill</a>
+        <a href="#benefits">Benefits</a>
+      </nav>
+      <div class="nav-end">
+        <button id="theme" class="button quiet" type="button">Dark theme</button>
+        <a class="button quiet" href="https://github.com/ai4se4ai-lab/RunProof">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap hero">
+      <div class="hero-copy">
+        <h1>Your agent got cheaper. Is it still right?</h1>
+        <p class="lead">RunProof compares two versions of your Python agent on the same cases, offline, and fails the one that breaks answers.</p>
+        <div class="actions">
+          <a class="button primary" href="#start">Get started</a>
+          <a class="button" href="#gate">Try the gate</a>
+        </div>
+      </div>
+      <figure class="motion">
+        <img src="./assets/gate.png" data-gif="./assets/gate.gif" width="960" height="610" alt="Terminal. The careful fix passes with 20 of 20 correct answers and exit code 0. The shortcut has the same cost, 22.22% less, but fails: case-011 and case-012 are newly wrong, exit code 1.">
+        <figcaption>Two changes with the same saving. One is wrong. Synthetic demo data.</figcaption>
+      </figure>
+    </section>
+
+    <section id="why" class="band">
+      <div class="wrap">
+        <h2>Fewer tokens is not the same as a better agent</h2>
+        <div class="paradox" role="group" aria-label="Result of one published experiment">
+          <p><strong>38.4%</strong><span>fewer tool-output tokens</span></p>
+          <p class="then">but</p>
+          <p class="bad"><strong>+6.8%</strong><span>billed cost</span></p>
+        </div>
+        <p class="source">The strongest compression setup in a study that compared token-saving tools with plain Claude Code. In one benchmark subset, aggressive compression also reduced successful patches. <a href="https://arxiv.org/abs/2607.12161">Token Reduction Is Not Cost Reduction, 2026</a></p>
+        <div class="facts">
+          <article>
+            <h3>The waste is real</h3>
+            <p>Useless, redundant and expired context is widespread in agent runs. Removing it cut total compute cost by 21.1% to 35.9% with the same performance.</p>
+            <a href="https://arxiv.org/abs/2509.23586">AgentDiet, two models and two benchmarks</a>
+          </article>
+          <article>
+            <h3>The damage is hard to see</h3>
+            <p>87% of surveyed teams run evals. Only 12% are very confident they would quickly detect a meaningful quality drop in production.</p>
+            <a href="https://www.langchain.com/state-of-agent-engineering">LangChain survey, 1,106 responses, late 2026</a>
+          </article>
+          <article>
+            <h3>One good run proves little</h3>
+            <p>In an early benchmark, GPT-4o solved the same retail task eight times out of eight for fewer than 25% of tasks. That was 2024, but agents still vary from run to run.</p>
+            <a href="https://arxiv.org/abs/2406.12045">τ-bench, 2024</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <h2>What the usual signals miss</h2>
+      <p class="intro">Logs, token counters and average scores each answer a useful question. None of them answers “did this change break a case that worked?”</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Comparison of signals">
+        <table class="gap">
+          <thead><tr><th scope="col">You check</th><th scope="col">It tells you</th><th scope="col">It misses</th><th scope="col">RunProof adds</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Runs without errors</th><td data-label="It tells you">The code finished</td><td data-label="It misses">A confident wrong answer</td><td data-label="RunProof adds">Your own pass or fail check for every case</td></tr>
+            <tr><th scope="row">Token count</th><td data-label="It tells you">One part of the cost</td><td data-label="It misses">Extra calls, cache prices, wrong answers</td><td data-label="RunProof adds">Cost, calls and correctness in one comparison</td></tr>
+            <tr><th scope="row">Average eval score</th><td data-label="It tells you">The overall level</td><td data-label="It misses">One case fixed while another one broke</td><td data-label="RunProof adds">Case-by-case pairs, and the names of new failures</td></tr>
+            <tr><th scope="row">A dashboard with gaps</th><td data-label="It tells you">What was recorded</td><td data-label="It misses">That the missing part matters</td><td data-label="RunProof adds">“Not enough evidence” as its own result, never a pass</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wrap section story">
+      <figure class="motion">
+        <img src="./assets/cache.png" data-gif="./assets/cache.gif" width="960" height="560" loading="lazy" alt="Animation in six steps. Customer north asks about parcel 103 and gets 11 EUR, which is correct. The result is cached by parcel number only. Customer south asks about its own parcel 103, receives north's cached data and also gets 11 EUR. The right answer is 25 EUR.">
+      </figure>
+      <div>
+        <h2>How a cheap fix goes wrong</h2>
+        <p>The agent looks up every parcel twice. Caching the lookup is an obvious fix, but this cache forgets that parcel numbers repeat between customers.</p>
+        <p>Nothing crashes. Cost falls by 20.69%. Two of 12 quotes are now wrong, and RunProof names them: <code>quote-06</code> and <code>quote-09</code>.</p>
+        <p><a href="https://github.com/ai4se4ai-lab/RunProof/tree/main/examples/agent-playground">Run this example yourself</a></p>
+      </div>
+    </section>
+
+    <section id="gate" class="band">
+      <div class="wrap">
+        <h2>Try the gate</h2>
+        <p class="intro">Pick a change and set your rules. Each decision below was made by the RunProof command line on its bundled synthetic demo.</p>
+        <div class="lab" id="lab">
+          <form class="lab-controls">
+            <fieldset>
+              <legend>The change</legend>
+              <label class="choice"><input type="radio" name="version" value="candidate"><span><b>Careful fix</b>Reuses a lookup within one run</span></label>
+              <label class="choice"><input type="radio" name="version" value="shortcut" checked><span><b>Shortcut</b>Shares lookups between tenants</span></label>
+              <label class="choice"><input type="radio" name="version" value="incomplete"><span><b>Careful fix, one case missing</b>case-020 was never rerun</span></label>
+            </fieldset>
+            <div class="field"><label for="limit">New failures allowed</label><select id="limit"><option value="0">0 (recommended)</option><option value="1">1</option><option value="2">2</option></select></div>
+            <div class="field"><label for="cost">Required cost reduction</label><select id="cost"><option value="none">No cost rule</option><option value="0.10">At least 10%</option><option value="0.25">At least 25%</option></select></div>
+          </form>
+          <div class="lab-result">
+            <div aria-live="polite"><p class="verdict fail" id="verdict">FAIL</p><p id="verdict-text">2 newly failing cases, limit 0. Exit code 1.</p></div>
+            <div class="grids">
+              <div><h3 id="base-label">Baseline: 20 of 20 correct</h3><div class="cells" id="base-cells" role="img" aria-labelledby="base-label"></div></div>
+              <div><h3 id="new-label">Shortcut: 18 of 20 correct</h3><div class="cells" id="new-cells" role="img" aria-labelledby="new-label"></div></div>
+            </div>
+            <ul class="gates" id="gates"></ul>
+            <div class="code"><pre tabindex="0"><code id="lab-command">runproof compare baseline.jsonl shortcut.jsonl --require-complete --max-new-failures 0</code></pre><button class="copy" type="button" data-copy="lab-command">Copy</button></div>
+          </div>
+        </div>
+        <noscript><p>The gate lab needs JavaScript. You can run the same comparison with <code>runproof demo</code>.</p></noscript>
+      </div>
+    </section>
+
+    <section id="start" class="wrap section">
+      <h2>From one run to a pull request check</h2>
+      <p class="intro">RunProof needs Python 3.10 or later. The core has no dependencies, no account and no network code.</p>
+      <ol class="steps">
+        <li>
+          <div><h3>Install and see the demo</h3><p>Install from the repository. The package named <code>runproof</code> on PyPI is an unrelated project, so do not install that one.</p></div>
+          <div class="code"><pre tabindex="0"><code id="c-install">git clone https://github.com/ai4se4ai-lab/RunProof.git
+cd RunProof
+python -m venv .venv &amp;&amp; source .venv/bin/activate
+python -m pip install .
+runproof demo</code></pre><button class="copy" type="button" data-copy="c-install">Copy</button></div>
+        </li>
+        <li>
+          <div><h3>Record your agent</h3><p>Wrap tools and model calls. Copy token counts from the provider's response, and judge each answer with a check that does not depend on the model.</p></div>
+          <div class="code"><pre tabindex="0"><code id="c-record">from runproof import RunProof
+
+with RunProof(project="support", path="baseline.jsonl") as client:
+    for case in cases:
+        with client.run(case_id=case.id, variant="baseline") as run:
+            with run.tool("lookup", read_only=True, operation_key=case.order_id):
+                order = lookup(case.order_id)
+            with run.model("your-model", provider="your-provider") as call:
+                reply = ask_model(order)
+                call.usage(input_tokens=reply.input_tokens,
+                           output_tokens=reply.output_tokens, source="provider")
+            run.evaluate(passed=reply.text == case.expected)</code></pre><button class="copy" type="button" data-copy="c-record">Copy</button></div>
+        </li>
+        <li>
+          <div><h3>Find the waste</h3><p>Seven rules look for repeated reads, retry pressure, frequent failures, slow operations, growing input, budget overruns and missing evidence.</p></div>
+          <div class="code"><pre tabindex="0"><code id="c-report">runproof report --input baseline.jsonl</code></pre><button class="copy" type="button" data-copy="c-report">Copy</button></div>
+        </li>
+        <li>
+          <div><h3>Change it, rerun, compare</h3><p>Run the same cases with <code>variant="candidate"</code> into a second file.</p></div>
+          <div class="code"><pre tabindex="0"><code id="c-compare">runproof compare baseline.jsonl candidate.jsonl \
+  --require-complete --max-new-failures 0</code></pre><button class="copy" type="button" data-copy="c-compare">Copy</button></div>
+        </li>
+        <li>
+          <div><h3>Keep it that way in CI</h3><p>Commit one policy file. Exit code 0 passes, 1 is a regression, 2 is invalid input, and 3 means evidence is missing. To require a saving too, add <code>--min-cost-reduction 0.05</code> and a <a href="https://github.com/ai4se4ai-lab/RunProof/blob/main/docs/integrations.md#prices">price table</a>. <a href="https://github.com/ai4se4ai-lab/RunProof/blob/main/examples/ci/downstream-workflow.yml">See the GitHub Actions example</a></p></div>
+          <div class="code"><pre tabindex="0"><code id="c-ci">runproof policy init --apply
+runproof compare tests/baseline.jsonl candidate.jsonl \
+  --policy runproof-policy.json</code></pre><button class="copy" type="button" data-copy="c-ci">Copy</button></div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="assistants" class="band">
+      <div class="wrap">
+        <h2>Ask Claude, Codex or Gemini instead</h2>
+        <p class="intro">One command gives your coding assistant the RunProof skill and six read-only local tools. Choose your assistant.</p>
+        <div class="hosts">
+          <div class="tabs" role="tablist" aria-label="Coding assistant" id="host-tabs"></div>
+          <div class="host-panel" id="host-panel" role="tabpanel" tabindex="0">
+            <h3>Claude Code</h3>
+            <div class="code"><pre tabindex="0"><code id="host-setup">python -m pip install "/path/to/RunProof[mcp]"
+runproof agent setup --host claude-code
+runproof agent setup --host claude-code --apply
+runproof agent check --host claude-code</code></pre></div>
+            <noscript><p>JavaScript is off. For another assistant, replace <code>claude-code</code> with its name from the <a href="https://github.com/ai4se4ai-lab/RunProof/blob/main/docs/hosts/README.md">host guides</a>.</p></noscript>
+          </div>
+        </div>
+        <figure class="motion wide">
+          <img src="./assets/setup.png" data-gif="./assets/setup.gif" width="960" height="470" loading="lazy" alt="Terminal. Setup writes eight skill files and registers the server in .mcp.json. The check then reports ok for the interpreter, configuration, skill files, receipt, protocol, six tools and a demo call.">
+          <figcaption>Setup previews first and writes only with <code>--apply</code>. Undo it with <code>runproof agent remove</code>.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="tools" class="wrap section">
+      <h2>Six tools, one skill</h2>
+      <p class="intro">The MCP server is how your assistant reads the evidence. The skill teaches it when to look and how to report. Select a tool to see a real reply about the parcel example.</p>
+      <div class="explorer">
+        <div class="tool-list" id="tool-list" role="group" aria-label="MCP tools"></div>
+        <div class="tool-detail" id="tool-detail" aria-live="polite">
+          <p>The tools are <code>runproof_demo</code>, <code>runproof_discover</code>, <code>runproof_analyze</code>, <code>runproof_compare</code>, <code>runproof_evidence</code> and <code>runproof_recipe</code>. <a href="https://github.com/ai4se4ai-lab/RunProof/blob/main/docs/mcp.md">Read the reference</a></p>
+        </div>
+      </div>
+      <div class="together">
+        <div>
+          <h3>What the skill adds</h3>
+          <p>With the tools alone, an assistant can fetch numbers. The skill gives it a routine:</p>
+          <ul class="plain">
+            <li><b>Find, then compare.</b> Discover the datasets first and never invent a handle.</li>
+            <li><b>Lead with the decision.</b> Then three measurements at most, one limit and one next step.</li>
+            <li><b>Never fill a gap.</b> Missing evidence is reported as missing, and demo data is never passed off as yours.</li>
+            <li><b>Ask before changing.</b> It proposes a small diff and claims a fix only after a rerun.</li>
+          </ul>
+          <p>It loads one of seven short guides only when needed: instrumentation, usage, quality, unknowns, repeated reads, retries and CI. <a href="https://github.com/ai4se4ai-lab/RunProof/blob/main/integrations/skills/runproof/SKILL.md">Read the skill</a></p>
+        </div>
+        <figure class="motion">
+          <img src="./assets/assistant.png" data-gif="./assets/assistant.gif" width="960" height="610" loading="lazy" alt="Chat. The developer asks whether a change made the agent cheaper without breaking cases. The assistant calls runproof_discover, then runproof_compare, and answers: No. It costs 20.69% less but 2 previously correct cases now break. Don't merge.">
+          <figcaption>Answer shortened from an OpenCode session with a local 27B model. Synthetic data.</figcaption>
+        </figure>
+      </div>
+      <div class="prompts">
+        <h3>Prompts to start with</h3>
+        <div class="prompt-row">
+          <button type="button" class="prompt" data-text="Did my change make this agent cheaper without breaking any cases?"></button>
+          <button type="button" class="prompt" data-text="Are we repeating any tool calls in the recorded runs?"></button>
+          <button type="button" class="prompt" data-text="Add RunProof to answer() in app.py. Show me the diff first."></button>
+          <button type="button" class="prompt" data-text="Add a pull request check that fails when a case that passed before fails now."></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="benefits" class="band">
+      <div class="wrap">
+        <h2>See the benefit, and the price of a mistake</h2>
+        <p class="intro">A small test app ran on a local 27B model: 20 invented cases, three repeats, three versions. RunProof passed the good fix and failed the one we broke on purpose.</p>
+        <div class="charts" id="charts">
+          <figure><figcaption>Input tokens</figcaption><dl>
+            <div><dt>Before</dt><dd style="--v:1">4,182</dd></div><div><dt>Good fix</dt><dd style="--v:.7296">3,051</dd></div><div><dt>Broken fix</dt><dd style="--v:.7296">3,051</dd></div></dl></figure>
+          <figure><figcaption>Lookups</figcaption><dl>
+            <div><dt>Before</dt><dd style="--v:1">120</dd></div><div><dt>Good fix</dt><dd style="--v:.5">60</dd></div><div><dt>Broken fix</dt><dd style="--v:.5">60</dd></div></dl></figure>
+          <figure><figcaption>Correct answers, of 60</figcaption><dl>
+            <div><dt>Before</dt><dd style="--v:1">60</dd></div><div><dt>Good fix</dt><dd style="--v:1">60</dd></div><div class="hit"><dt>Broken fix</dt><dd style="--v:.9">54, fails</dd></div></dl></figure>
+        </div>
+        <p class="source">Tokens and lookups look identical for both fixes. Only the third chart tells them apart. Local inference has no price, so RunProof reported the cost as unknown. <a href="https://github.com/ai4se4ai-lab/RunProof/blob/main/VALIDATION_REPORT.md#a-real-model-backed-application">Validation report</a></p>
+
+        <div class="payoff">
+          <form id="calc" class="calc">
+            <h3>What would it mean for you?</h3>
+            <p>Example inputs. Replace them with the values from your own comparison.</p>
+            <div class="field"><label for="k-runs">Runs per month</label><input id="k-runs" type="number" min="0" step="1" value="100000" inputmode="numeric"></div>
+            <div class="field"><label for="k-old">Cost per run now, USD</label><input id="k-old" type="number" min="0" step="any" value="0.012" inputmode="decimal"></div>
+            <div class="field"><label for="k-new">Cost per run after, USD</label><input id="k-new" type="number" min="0" step="any" value="0.0093" inputmode="decimal"></div>
+            <div class="field"><label for="k-cases">Cases compared</label><input id="k-cases" type="number" min="1" step="1" value="20" inputmode="numeric"></div>
+            <div class="field"><label for="k-bad">Newly failing cases</label><input id="k-bad" type="number" min="0" step="1" value="2" inputmode="numeric"></div>
+          </form>
+          <div class="calc-out" aria-live="polite">
+            <p><span id="o-label">You would save</span><strong id="o-save">USD 270.00</strong><span>per month</span></p>
+            <p><span>and give about</span><strong id="o-bad" class="bad">10,000</strong><span>newly wrong answers per month</span></p>
+            <p class="note" id="o-note">This assumes that your cases represent real traffic. RunProof does not make that projection. It gives you the measured inputs.</p>
+          </div>
+        </div>
+
+        <div class="report">
+          <div>
+            <h3>A report you can hand to a reviewer</h3>
+            <p>Export the same comparison as a single HTML file, or as JSON for your own tools. It holds labels, counts and timings, and leaves out local paths. Read it before you share it.</p>
+            <div class="code"><pre tabindex="0"><code id="c-html">runproof compare baseline.jsonl candidate.jsonl \
+  --format html --out report.html</code></pre><button class="copy" type="button" data-copy="c-html">Copy</button></div>
+            <h3>How well do assistants use it?</h3>
+            <p>On 48 held-out test cases with three seeds, a local 27B model reached the right decision in 72 of 72 graded attempts. A 7B model managed 42 of 72 and is not recommended.</p>
+            <h3>What does recording cost?</h3>
+            <p>About 50 microseconds for a run with five spans, on our Linux test machine.</p>
+          </div>
+          <a class="shot" href="./assets/report.png"><img src="./assets/report.png" width="1500" height="1830" loading="lazy" alt="RunProof HTML report for the synthetic shortcut. The decision is FAIL, two previously correct cases now fail, and a table compares correct answers, calls, tokens and cost."></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section limits">
+      <h2>What stays private, and what it cannot do</h2>
+      <div class="two">
+        <div><h3>Never recorded</h3><p>Prompts, arguments, results, model messages and error messages. RunProof stores counts, timings, code-level names and the labels you choose, on your machine.</p></div>
+        <div><h3>Your assistant's provider</h3><p>The MCP server makes no network requests, but your assistant may send tool results to its model provider. If your policy forbids that, use the command line alone.</p></div>
+        <div><h3>Only what you record</h3><p>RunProof does not trace libraries by itself, and it cannot see your coding assistant's own usage or bill. You supply the cases and the check for a right answer.</p></div>
+        <div><h3>Not proven yet</h3><p>Version 0.1.0 is a beta. Savings in real projects are not known, and Windows and macOS are not tested.</p></div>
+      </div>
+      <div class="faq">
+        <h2>Questions</h2>
+        <details><summary>Does it work with OpenAI, Anthropic and Google models in my agent?</summary><p>Yes. You record the counters your provider returns, so any model works. There is a small helper for the OpenAI Python SDK, a LangGraph example, and an importer for OpenTelemetry JSON files. Imported traces have no case labels, so they support reports but not strict comparisons.</p></details>
+        <details><summary>Where do the prices come from?</summary><p>From charges you record or a dated price table you provide. RunProof ships no live prices. If a price is missing, the cost is unknown, not zero.</p></details>
+        <details><summary>Does a pass mean my change is safe?</summary><p>It means no case you tested got worse under your rules. It says nothing about cases you did not test. Record several repetitions if your agent's answers vary.</p></details>
+        <details><summary>Can the assistant change my code or upload my traces?</summary><p>The RunProof tools are read-only and local. Your assistant has its own file access, under its own approval settings.</p></details>
+      </div>
+    </section>
+
+    <section class="wrap closing">
+      <h2>Check your next change before you merge it</h2>
+      <a class="button primary" href="#start">Get started</a>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>RunProof by SRVMIND. Apache License 2.0.</p>
+    <nav aria-label="Footer">
+      <a href="https://github.com/ai4se4ai-lab/RunProof/blob/main/docs/quickstart.md">Quickstart</a>
+      <a href="https://github.com/ai4se4ai-lab/RunProof/blob/main/docs/mcp.md">MCP server</a>
+      <a href="https://github.com/ai4se4ai-lab/RunProof/blob/main/docs/privacy.md">Privacy</a>
+      <a href="https://github.com/ai4se4ai-lab/RunProof/blob/main/VALIDATION_REPORT.md">Validation report</a>
+    </nav>
+  </footer>
+  <div id="status" class="sr" role="status"></div>
+</body>
+</html>

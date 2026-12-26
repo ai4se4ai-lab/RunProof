@@ -160,6 +160,33 @@ One area: `python -m pytest tests/agent -n auto`. Coverage: add `--cov`. It must
 | `devtools/` | Bundle builder, release check, LLM lab. Not shipped in the wheel |
 | `fixtures/llm/` | Graded cases and recordings |
 | `tests/` | `unit`, `integration`, `agent`, `llm_lab` |
+| `website/` | The static website. `data.js` and the animations are **generated** by `website/tools`. Not shipped |
+
+### Run the website
+
+Use this when someone asks to see, open or preview the website. It needs only Python. Run from the repository root, in the background, and keep the process ID:
+
+```bash
+python3 -m http.server 4321 --bind 127.0.0.1 --directory website
+```
+
+1. Check that it answers: `curl -sI http://127.0.0.1:4321/` should show `200`.
+2. Tell the developer which address to open:
+
+| The browser is on | Do | Open |
+|---|---|---|
+| The same machine | The command above | `http://127.0.0.1:4321/` |
+| Another machine, private | Keep the command above. The developer runs `ssh -L 4321:127.0.0.1:4321 USER@SERVER` on their own machine | `http://127.0.0.1:4321/` |
+| Another machine, over the local network | Ask first, because others on the network can open it too. Replace `127.0.0.1` in `--bind` with the server's address from `hostname -I` | `http://SERVER_ADDRESS:4321/` |
+
+- If the port is in use, find the owner with `ss -ltnp | grep 4321`. Stop it only if you started it. Otherwise use another port.
+- Over the local network, the copy buttons show "Select and copy", because browsers allow the clipboard only on HTTPS or localhost.
+- Do not change firewall rules or open a public tunnel. Give the developer the command instead.
+- Stop the server by its process ID when the developer is done, and check that the port is free.
+
+After a change to the site, run `python -m pytest -n 4 tests/integration/test_website.py tests/integration/test_website_browser.py`. The browser tests are skipped without Playwright, so read the summary. [Set them up](website/README.md#test-in-a-browser).
+
+To change or publish the site, read [website/README.md](website/README.md).
 
 ### Conventions
 

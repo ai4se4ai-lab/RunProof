@@ -191,6 +191,16 @@ Run `runproof check` first. If the help text describes a tool for unattended cod
 
 Coding agents should read [AGENTS.md](AGENTS.md).
 
+## Website
+
+The project page is in [website/](website/README.md). It is static and needs only Python. From the repository root:
+
+```bash
+python3 -m http.server 4321 --bind 127.0.0.1 --directory website
+```
+
+Open <http://127.0.0.1:4321/>. If the repository is on another machine, see [open it from another machine](website/README.md#open-it-from-another-machine).
+
 ## Contributing and license
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), and [SECURITY.md](SECURITY.md) for vulnerabilities. Licensed under the [Apache License 2.0](LICENSE).
