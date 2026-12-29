@@ -33,6 +33,20 @@ A cost gate needs complete costs with the same basis on both sides. Use `--repri
 
 With 30 or more complete cases, the report adds a paired bootstrap interval for quality and cost: 2,000 resamples of cases, percentile method, seed 20250101 (change it with `--seed`). It assumes that your cases are independent and represent real use. With fewer cases the result is descriptive only. Neither shows causality.
 
+## Make sure the cases are good enough
+
+A comparison only sees what its cases test. A case register, `runproof-cases.json`, lists the cases that must run:
+
+```bash
+runproof suite init --runs baseline.jsonl --apply
+runproof suite check --runs baseline.jsonl
+runproof compare baseline.jsonl candidate.jsonl --cases runproof-cases.json --require-complete --max-new-failures 0
+```
+
+If an active case has no evaluated run on one side, the result is insufficient evidence. With `--base-cases`, so is a case that was deleted instead of retired. A new failure is still shown.
+
+`runproof.suite` can also measure what your cases miss and suggest new ones. The [design](test-suite-design.md) has a worked example, the research behind it, and its limits.
+
 ## Describe how the data was made
 
 A `manifest.json` next to the traces makes unrelated changes visible:

@@ -147,6 +147,7 @@ ruff check . && ruff format --check . && mypy
 python -m devtools.build_bundles --check
 python -m devtools.llm_lab test --mode deterministic   # no model needed
 python -m devtools.llm_lab test --mode replay
+python -m devtools.suite_lab --seeds 30                # evaluation of runproof.suite, about 20 seconds
 ```
 
 One area: `python -m pytest tests/agent -n auto`. Coverage: add `--cov`. It must stay at 90% or more. Release files: `python -m devtools.release`. Optional live model runs: [local LLM testing](docs/local-llm-testing.md).
@@ -158,6 +159,7 @@ One area: `python -m pytest tests/agent -n auto`. Coverage: add `--cov`. It must
 | `src/runproof/` | The package. [Architecture](docs/architecture.md) lists what each part may import |
 | `integrations/skills/runproof/` | The canonical skill. Everything in `integrations/bundles`, `integrations/hosts` and `src/runproof/_assets` is **generated** |
 | `devtools/` | Bundle builder, release check, LLM lab. Not shipped in the wheel |
+| `devtools/suite_lab/` | Evaluation of `runproof.suite`. Do not tune the method against `confirm.py`: it is held-out data. [Design](docs/test-suite-design.md) |
 | `fixtures/llm/` | Graded cases and recordings |
 | `tests/` | `unit`, `integration`, `agent`, `llm_lab` |
 | `website/` | The static website. `data.js` and the animations are **generated** by `website/tools`. Not shipped |

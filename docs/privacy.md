@@ -30,6 +30,10 @@ RunProof does not read function arguments, return values, prompts, model message
 
 `operation` and `retry_group` are small numbers. When you pass `operation_key="customer-42"`, RunProof keeps the key in memory until the run ends and stores only "the first distinct key in this run", which is `1`.
 
+## The case register is different
+
+`runproof-cases.json` **does hold content**: the inputs and expected answers of your test cases. You write it, and it belongs in your repository, so use only synthetic or sanitized data. RunProof never copies its content into traces, comparisons or messages. Reviewer labels are stored as you wrote them, so do not use an email address. A strength report has names, counts and short hashes. [Details](test-suite-design.md#5-how-strong-is-the-suite).
+
 ## Where data goes
 
 - Traces go to `.runproof/<project>.jsonl`, relative to the working directory when the first run completes. `RUNPROOF_DIR` or `path=` changes that.

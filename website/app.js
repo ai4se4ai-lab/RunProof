@@ -7,6 +7,16 @@ const el = (tag, props = {}, ...children) => {
   node.append(...children);
   return node;
 };
+const SVG = "http://www.w3.org/2000/svg";
+const icon = (name) => {
+  const svg = document.createElementNS(SVG, "svg");
+  const use = document.createElementNS(SVG, "use");
+  svg.setAttribute("class", "i");
+  svg.setAttribute("aria-hidden", "true");
+  use.setAttribute("href", `./assets/icons.svg#${name}`);
+  svg.append(use);
+  return svg;
+};
 const DATA = window.RUNPROOF;
 const DOCS = "https://github.com/ai4se4ai-lab/RunProof/blob/main/";
 
@@ -14,15 +24,78 @@ const DOCS = "https://github.com/ai4se4ai-lab/RunProof/blob/main/";
 const darkQuery = matchMedia("(prefers-color-scheme: dark)");
 const isDark = () => (document.documentElement.dataset.theme ?? (darkQuery.matches ? "dark" : "light")) === "dark";
 const themeButton = $("#theme");
-const nameTheme = () => { themeButton.textContent = isDark() ? "Light theme" : "Dark theme"; };
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const nameTheme = () => { themeButton.setAttribute("aria-label", isDark() ? "Use light theme" : "Use dark theme"); };
 themeButton.addEventListener("click", () => {
   const next = isDark() ? "light" : "dark";
-  document.documentElement.dataset.theme = next;
+  const apply = () => { document.documentElement.dataset.theme = next; nameTheme(); };
   try { localStorage.setItem("runproof-theme", next); } catch { /* the choice lasts for this page only */ }
-  nameTheme();
+  if (calm.matches || !document.startViewTransition) { apply(); return; }
+  const box = themeButton.getBoundingClientRect();
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+  const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  document.startViewTransition(apply).ready.then(() => document.documentElement.animate(
+    { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] },
+    { duration: 480, easing: "cubic-bezier(.22, 1, .36, 1)", pseudoElement: "::view-transition-new(root)" },
+  )).catch(() => { /* the theme changed; only the effect was skipped */ });
 });
 darkQuery.addEventListener("change", nameTheme);
 nameTheme();
+
+/* Navigation: mark the section in view, and close the small menu after a choice */
+const seen = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    const link = $(`.nav-links a[href="#${entry.target.id}"]`);
+    if (entry.isIntersecting) link.setAttribute("aria-current", "true"); else link.removeAttribute("aria-current");
+  }
+}, { rootMargin: "-45% 0px -54% 0px" });
+for (const link of $$(".nav-links a")) seen.observe($(link.getAttribute("href")));
+$("#menu").addEventListener("click", (event) => { if (event.target.closest("a")) $("#menu").hidePopover?.(); });
+
+/* Show a new verdict landing */
+const land = (node) => { node.classList.remove("fresh"); void node.offsetWidth; node.classList.add("fresh"); };
+
+/* Players: a story in steps. It plays once in view, never on its own with reduced motion. */
+for (const player of $$("[data-player]")) {
+  const last = Number(player.dataset.steps);
+  let at = last;
+  let timer = 0;
+  let started = false;
+  const button = (text, act) => {
+    const node = el("button", { className: "button", type: "button", textContent: text });
+    node.addEventListener("click", act);
+    return node;
+  };
+  const show = (step) => {
+    at = step;
+    for (const part of $$("[data-at]", player)) {
+      part.classList.toggle("later", Number(part.dataset.at) > at);
+      part.classList.toggle("active", Number(part.dataset.at) === at);
+    }
+    for (const line of $$("[data-cap]", player)) line.classList.toggle("now", Number(line.dataset.cap) === at);
+    count.textContent = `${at} of ${last}`;
+    back.disabled = at === 1;
+    next.disabled = at === last;
+  };
+  const stop = () => { clearInterval(timer); timer = 0; play.textContent = "Play"; };
+  const run = () => {
+    if (at === last) show(1);
+    play.textContent = "Pause";
+    timer = setInterval(() => { show(at + 1); if (at === last) stop(); }, 1900);
+  };
+  const move = (by) => { started = true; stop(); show(Math.min(last, Math.max(1, at + by))); };
+  const play = button("Play", () => { started = true; if (timer) stop(); else run(); });
+  const back = button("Back", () => move(-1));
+  const next = button("Next", () => move(1));
+  const count = el("span", { className: "count" });
+  player.append(el("div", { className: "controls" }, play, back, next, count));
+  player.classList.add("playing");
+  show(last);
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && !started && !calm.matches) { started = true; run(); }
+    if (!entry.isIntersecting && timer) stop();
+  }, { threshold: 0.35 }).observe(player);
+}
 
 /* Copy */
 async function copy(text, button, label) {
@@ -48,12 +121,11 @@ for (const prompt of $$(".prompt")) {
 }
 
 /* Animations: the still is the last frame. They play in view, and never on their own with reduced motion. */
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 for (const figure of $$(".motion")) {
   const image = $("img", figure);
   const poster = image.getAttribute("src");
-  let stopped = still;
-  const button = el("button", { className: "button quiet motion-toggle", type: "button" });
+  let stopped = calm.matches;
+  const button = el("button", { className: "button motion-toggle", type: "button" });
   const show = (playing) => {
     const source = playing ? image.dataset.gif : poster;
     if (image.getAttribute("src") !== source) image.src = source;
@@ -74,6 +146,11 @@ const VERSIONS = { candidate: "Careful fix", shortcut: "Shortcut", incomplete: "
 const VERDICTS = { pass: "PASS", fail: "FAIL", insufficient_evidence: "NOT ENOUGH EVIDENCE" };
 const SHORT = { pass: "Pass", fail: "Fail", insufficient_evidence: "Unknown" };
 const cell = (state) => el("i", { className: { true: "", false: "no", gone: "gone" }[state], textContent: { true: "", false: "×", gone: "?" }[state] });
+$("#trial-old").replaceChildren(...DATA.cases.baseline.map(cell));
+$("#trial-new").replaceChildren(...DATA.cases.shortcut.map(cell));
+for (const row of $$("[data-caught]")) {
+  row.replaceChildren(...Array.from({ length: 33 }, (_, n) => el("i", { className: n < Number(row.dataset.caught) ? "" : "miss" })));
+}
 function lab() {
   const version = $("input[name=version]:checked").value;
   const limit = $("#limit").value;
@@ -82,6 +159,7 @@ function lab() {
   const verdict = $("#verdict");
   verdict.textContent = VERDICTS[outcome.decision];
   verdict.className = `verdict ${outcome.decision}`;
+  land(verdict);
   const blocking = outcome.gates.find((gate) => gate.status === outcome.decision && outcome.decision !== "pass");
   const reason = blocking ? blocking.reason : "Every rule you set is met";
   $("#verdict-text").textContent = `${reason[0].toUpperCase()}${reason.slice(1)}. Exit code ${outcome.exit}.`;
@@ -100,44 +178,105 @@ $("#lab").addEventListener("change", lab);
 $(".lab-controls").addEventListener("submit", (event) => event.preventDefault());
 lab();
 
+/* Five changes: the numbers were recorded, see tools/scenarios.py. The diffs and lessons explain them. */
+const USES = {
+  read: ["swap", "Remove a repeated read", "The agent asks for one order twice",
+    ["-order = get_order(order_id)", "-policy = check(get_order(order_id))", "+order = get_order(order_id)", "+policy = check(order)"],
+    "Half the lookups, the same answers. Ship it."],
+  model: ["cpu", "Switch to a cheaper model", "One line, a large saving",
+    ["-MODEL = \"large-model\"", "+MODEL = \"small-model\""],
+    "The saving is real, and so are the wrong answers. Fix those cases, or keep the larger model for them."],
+  prompt: ["scissors", "Shorten the prompt", "Fewer instructions, fewer tokens",
+    [" You answer questions about orders.", "-Refunds after 30 days need a manager.", "-Always name the carrier.", " Be brief."],
+    "11 of 12 looks like a good score. It still broke a case that worked, and you know which one."],
+  history: ["clock-counter-clockwise", "Trim the history", "Long chats resend everything",
+    ["-messages = history", "+messages = history[-6:]"],
+    "Two long chats caused the growth. Trimming them changed no answer in these cases."],
+  partial: ["hourglass-medium", "Trust a rerun that stopped", "The script ended after nine cases",
+    [" # the repeated-read fix, rerun", " # case-010, case-011 and case-012 never ran"],
+    "Nine of nine looks perfect. RunProof does not call it a pass, because three cases are missing."],
+};
+const money = (value) => `USD ${Number(value).toFixed(4)}`;
+const number = (value) => value.toLocaleString("en-US");
+function selectUse(key) {
+  const [, , , diff, lesson] = USES[key];
+  const real = DATA.scenarios[key];
+  for (const button of $("#use-list").children) button.setAttribute("aria-pressed", button.dataset.use === key);
+  const kinds = { "-": "del", "+": "add", " ": "" };
+  const states = Array.from({ length: 12 }, (_, index) => {
+    const id = `case-${String(index + 1).padStart(3, "0")}`;
+    return real.missing.includes(id) ? "gone" : !real.failing.includes(id);
+  });
+  const ran = 12 - real.missing.length;
+  const named = real.failing.length ? `Now wrong: ${real.failing.join(", ")}.` : real.missing.length ? `Missing: ${real.missing.join(", ")}.` : "No case got worse.";
+  const stamp = el("p", { className: `stamp ${real.decision}`, textContent: VERDICTS[real.decision] });
+  const metric = (label, name, format) => {
+    const [before, after, saved] = real.metrics[name];
+    const change = Number(saved) ? `-${(Number(saved) * 100).toFixed(0)}%` : "same";
+    return el("div", {}, el("dt", { textContent: label }), el("dd", { textContent: change }), el("dd", { textContent: `${format(before)} to ${format(after)}` }));
+  };
+  const parts = [
+    el("h3", { textContent: "The change" }),
+    el("pre", { className: "diff", tabIndex: 0 }, ...diff.map((line) => el("span", { className: kinds[line[0]], textContent: line }))),
+    el("div", { className: "use-result" },
+      el("div", {}, stamp, el("div", { className: "cells" }, ...states.map(cell)),
+        el("p", { className: "count", textContent: `${ran - real.failing.length} of ${ran} correct. ${named}` })),
+      el("dl", { className: "nums" }, metric("Estimated cost", "cost", money), metric("Input tokens", "input_tokens", number), metric("Tool calls", "tool_calls", number))),
+    el("p", { className: "lesson", textContent: lesson }),
+  ];
+  if (real.finding && key !== "partial") {
+    parts.push(el("p", { className: "hint" }, icon("magnifying-glass"), el("span", { textContent: `Before the change, runproof report said: ${real.finding[1]}` })));
+  }
+  $("#use-detail").replaceChildren(...parts);
+  land(stamp);
+}
+for (const [key, [glyph, title, text]] of Object.entries(USES)) {
+  const button = el("button", { type: "button" }, el("span", { className: "tile" }, icon(glyph)),
+    el("span", {}, el("b", { textContent: title }), el("span", { textContent: text })));
+  button.dataset.use = key;
+  button.addEventListener("click", () => selectUse(key));
+  $("#use-list").append(button);
+}
+selectUse("model");
+
 /* Assistants. Facts come from docs/hosts and docs/hosts/compatibility.md. */
 const REAL = "Tested in real sessions with a local model";
 const FILES_ONLY = "Experimental: files follow the vendor's docs, app not run";
 const HOSTS = [
-  { id: "claude-code", name: "Claude Code", status: REAL, files: ".mcp.json and .claude/skills/runproof/",
+  { id: "claude-code", mark: "claudecode", name: "Claude Code", status: REAL, files: ".mcp.json and .claude/skills/runproof/",
     confirm: "Restart, approve the project server, then run /mcp. It should list runproof as connected.",
     choose: "Claude sees the skill description and can choose RunProof by itself.",
     other: "Or use the native plugin, not both: claude plugin marketplace add /path/to/RunProof, then claude plugin install runproof@srvmind." },
-  { id: "codex", name: "OpenAI Codex", status: `${REAL} (CLI)`, files: ".codex/config.toml and .agents/skills/runproof/",
+  { id: "codex", mark: "open-ai-logo", name: "OpenAI Codex", status: `${REAL} (CLI)`, files: ".codex/config.toml and .agents/skills/runproof/",
     confirm: "Trust the project, restart, then run codex mcp list. It should show runproof as enabled.",
     choose: "Recent versions show the model only skill names by default, so name RunProof in your first request.",
     other: "The native plugin offers the skill and demo, but cannot see your project's traces. Use this setup for those." },
-  { id: "gemini-cli", name: "Gemini CLI", status: "Connects. No session with a model yet", files: ".gemini/settings.json and .gemini/skills/runproof/",
+  { id: "gemini-cli", mark: "googlegemini", name: "Gemini CLI", status: "Connects. No session with a model yet", files: ".gemini/settings.json and .gemini/skills/runproof/",
     confirm: "Trust the folder, restart, then run gemini mcp list and gemini skills list.",
     choose: "Gemini asks you before it activates the skill.",
     other: "Or install the extension: gemini extensions install /path/to/RunProof/integrations/bundles/gemini-cli" },
-  { id: "opencode", name: "OpenCode", status: REAL, files: "opencode.json and .opencode/skills/runproof/",
+  { id: "opencode", mark: "opencode", name: "OpenCode", status: REAL, files: "opencode.json and .opencode/skills/runproof/",
     confirm: "Restart, then run opencode mcp list. It should show runproof as connected.",
     choose: "OpenCode shows skill descriptions to the model. Your permission settings decide what needs approval.",
     other: "Works with the model you already configured, including local ones." },
-  { id: "cursor", name: "Cursor", status: FILES_ONLY, files: ".cursor/mcp.json and .cursor/skills/runproof/",
+  { id: "cursor", mark: "cursor", name: "Cursor", status: FILES_ONLY, files: ".cursor/mcp.json and .cursor/skills/runproof/",
     confirm: "Restart, open Customize and check that runproof is enabled with six tools.",
     choose: "The agent asks before it runs a tool, unless you changed that.",
     other: "If you try it, please report the result with the integration issue form." },
-  { id: "copilot-vscode", name: "GitHub Copilot", status: FILES_ONLY, files: ".mcp.json and .github/skills/runproof/",
+  { id: "copilot-vscode", mark: "githubcopilot", name: "GitHub Copilot", status: FILES_ONLY, files: ".mcp.json and .github/skills/runproof/",
     confirm: "Restart VS Code, open Chat: Open Customizations and look for runproof under MCP Servers.",
     choose: "Copilot can load the skill in a trusted workspace. VS Code asks before it runs a tool.",
     other: "GitHub-hosted coding agents run on another machine and cannot reach this server." },
-  { id: "windsurf", name: "Windsurf", status: FILES_ONLY, files: ".devin/mcp_config.json and .devin/skills/runproof/",
+  { id: "windsurf", mark: "windsurf", name: "Windsurf", status: FILES_ONLY, files: ".devin/mcp_config.json and .devin/skills/runproof/",
     confirm: "Restart, open Customize, refresh the MCP list and look for runproof.",
     choose: "The agent asks before it calls an MCP tool.",
     other: "Older versions use other paths. The guide has a template to copy." },
-  { id: "cline", name: "Cline", status: "Connects. No session with a model yet", files: "~/.cline/data/settings/cline_mcp_settings.json and ~/.cline/skills/runproof/", flags: " --scope user",
+  { id: "cline", mark: "cline", name: "Cline", status: "Connects. No session with a model yet", files: "~/.cline/data/settings/cline_mcp_settings.json and ~/.cline/skills/runproof/", flags: " --scope user",
     confirm: "Accept the trust question, then run cline config mcp. It should list runproof.",
     choose: "Cline asks before a tool call, unless you turned on automatic approval.",
     other: "Cline has no project scope, so the server stays bound to the project where you ran setup." },
-  { id: "other", name: "Other MCP client", status: "Not tested", guide: "docs/hosts/README.md" },
-  { id: "hosted", name: "ChatGPT and web chats", status: "Cannot reach a local server", guide: "docs/hosts/README.md" },
+  { id: "other", mark: "modelcontextprotocol", name: "Other MCP client", status: "Not tested", guide: "docs/hosts/README.md" },
+  { id: "hosted", mark: "chat-circle-text", name: "ChatGPT and web chats", status: "Cannot reach a local server", guide: "docs/hosts/README.md" },
 ];
 const fact = (title, text) => el("div", {}, el("h4", { textContent: title }), el("p", { textContent: text }));
 function hostBody(host) {
@@ -177,7 +316,7 @@ function selectHost(host, focus = false) {
     el("p", { className: "host-link" }, el("a", { href: `${DOCS}${host.guide ?? `docs/hosts/${host.id}.md`}`, textContent: "Read the full guide" })));
 }
 for (const host of HOSTS) {
-  const tab = el("button", { type: "button", id: `tab-${host.id}`, textContent: host.name });
+  const tab = el("button", { type: "button", id: `tab-${host.id}` }, icon(host.mark), host.name);
   tab.setAttribute("role", "tab");
   tab.setAttribute("aria-controls", "host-panel");
   tab.addEventListener("click", () => selectHost(host));

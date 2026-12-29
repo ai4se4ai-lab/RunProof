@@ -1,8 +1,8 @@
 # RunProof by SRVMIND
 
-**Change your AI agent, then check the results.** RunProof finds an expensive or unreliable part of a Python agent and tells you whether your fix kept the right answers. It works offline.
+**Did your change make your AI agent cheaper, or did it break something?** RunProof runs offline and answers that question for Python agents.
 
-You make the prompt shorter or the model cheaper. Did any case that used to pass break? RunProof runs the comparison on your own test cases and gives a decision you can use in CI:
+You shorten a prompt, switch to a cheaper model or remove a tool call. RunProof compares the old and new versions on the same test cases and tells you `PASS` or `FAIL`:
 
 ```text
 PASS  baseline -> candidate
@@ -19,18 +19,22 @@ PASS  baseline -> candidate
   Total cost        USD 0.01440  USD 0.01120  USD -0.00320 (22.22% less)
 ```
 
-This is real output of the bundled demo. The demo's data and prices are **synthetic**, so the numbers show how RunProof works, not what you will save.
+This is real output from the built-in demo. Its data and prices are **synthetic**, so do not expect the same savings.
 
-- **Finds** repeated reads, retry pressure, frequent failures, slow operations, input growth and budget overruns, with the runs that prove it
-- **Compares** two versions case by case, and fails when a case that passed before fails now, even if the new version is cheaper
-- **Refuses to guess.** Unknown cost is not zero, and missing evidence is not a pass
-- **Stays local.** No account, no telemetry, no network code. It never stores prompts, arguments, results or error messages
+**What you can do with it**
 
-**Status:** version 0.1.0, beta, not published. The PyPI package named `runproof` is an **unrelated project**. Install from this repository.
+- **Find waste:** repeated reads, retries, slow steps, growing inputs and budget overruns
+- **Check a change:** if a case that used to pass now fails, the result is `FAIL`, even if the new version is cheaper
+- **Find missing test cases:** see which mistakes your cases would not notice, and get suggestions for new ones
+- **Protect your main branch:** run the same check on every pull request
 
-## Quickstart
+It needs no account and sends no telemetry. Recorded runs hold no prompts, arguments, results or error messages.
 
-You need Python 3.10 or later and about five minutes.
+> **Status:** 0.1.0 beta. RunProof is not on PyPI. The PyPI package named `runproof` is an **unrelated project**, so install from this repository.
+
+## Install and try the demo
+
+You need Python 3.10 or later.
 
 ```bash
 git clone https://github.com/ai4se4ai-lab/RunProof.git
@@ -40,9 +44,15 @@ python -m pip install .
 runproof demo
 ```
 
-### Record one function
+For the full report, open `runproof-demo/demo-report.html`.
 
-RunProof writes to `.runproof/` in the current directory. The files are readable only by you, and git ignores them.
+## Use it in your code
+
+Each step below is a complete script that you can copy and run. No API key is needed.
+
+### Step 1: Record a function
+
+Save this as `app.py`:
 
 ```python
 from runproof import monitor
@@ -59,9 +69,11 @@ python app.py
 runproof report --project support
 ```
 
-One decorator sees **time and exceptions only**. It cannot see tool calls, tokens or whether the answer was right. The report lists what is unknown and the line of code that adds it.
+The decorator records **time and exceptions only**. The report lists what is still unknown and how to add it. Traces go to `.runproof/`, which git ignores.
 
-### Record tools, tokens and quality
+### Step 2: Record tools, tokens and correctness
+
+Save this as `explicit.py`:
 
 ```python
 from runproof import RunProof
@@ -80,27 +92,112 @@ with RunProof(project="support", path="./support.jsonl") as client:
         run.evaluate(passed=result == "Status is delivered")
 ```
 
-`runproof report --input support.jsonl` now points at the repeated read. The token counts here are made up; copy yours from the provider's response.
+```bash
+python explicit.py
+runproof report --input support.jsonl
+```
 
-### Fix it, then prove it
+The report now points out that `lookup` read the same thing twice. In your own code:
 
-Run the same cases with your change and `variant="candidate"`:
+| Write | To record |
+|---|---|
+| `client.run(case_id=..., variant=...)` | One test case, run by one version of your agent |
+| `run.tool(..., operation_key=...)` | A tool call. Equal keys mark the same call, so repeats can be found |
+| `call.usage(...)` | Token counts. Copy them from the provider's response. The ones here are made up |
+| `run.evaluate(passed=...)` | Whether the answer was right. You supply this check |
+
+### Step 3: Compare two versions
+
+This script runs the same two cases with either version. The baseline reads each order twice, and the candidate reads it once. Save it as `agent.py`:
+
+```python
+import sys
+
+from runproof import RunProof
+
+ORDERS = {"A1": "delivered", "B2": "in transit"}
+CASES = [  # case label, input, correct answer
+    ("case-001", "A1", "Status is delivered"),
+    ("case-002", "B2", "Status is in transit"),
+]
+
+
+def answer(run, order_id, reads):
+    for _ in range(reads):
+        with run.tool("lookup", read_only=True, operation_key=order_id):
+            status = ORDERS[order_id]
+    with run.model("example-model") as call:  # your real model call goes here
+        text = f"Status is {status}"
+        call.usage(input_tokens=100 * reads, output_tokens=10)  # copy from the provider's response
+    return text
+
+
+variant = sys.argv[1]  # "baseline" or "candidate"
+reads = 2 if variant == "baseline" else 1  # the change: read each order once
+
+with RunProof(project="support", path=f"./{variant}.jsonl") as client:
+    for case_id, order_id, expected in CASES:
+        with client.run(case_id=case_id, variant=variant) as run:
+            run.evaluate(passed=answer(run, order_id, reads) == expected)
+```
 
 ```bash
+python agent.py baseline
+python agent.py candidate
 runproof compare baseline.jsonl candidate.jsonl --require-complete --max-new-failures 0
 ```
 
-Exit code 0 means pass, 1 a regression, 2 invalid input, 3 not enough evidence. Try it on the demo's shortcut, which is just as cheap and wrong twice:
+The result is `PASS`: 2 of 2 answers are still correct, with half the tool calls. Cost is `unknown` because the script gives no prices. To add them, see [integrations](docs/integrations.md).
+
+**Now break it.** Change `ORDERS[order_id]` to `ORDERS["A1"]`, delete `candidate.jsonl`, and run the last two commands again. The result is `FAIL`, and it names `case-002`.
+
+> Delete the old trace file before each rerun. New runs are added to the file, and duplicate cases give `INSUFFICIENT EVIDENCE`.
+
+### What the result means
+
+| Result | Exit code | What to do |
+|---|---|---|
+| `PASS` | 0 | Your cases still pass. Review the change as usual |
+| `FAIL` | 1 | Look at the newly failing cases before you merge |
+| Invalid input | 2 | Fix the file or the command |
+| `INSUFFICIENT EVIDENCE` | 3 | Something is missing, such as a case or a quality check. This is **not** a pass |
+
+### Step 4: Strengthen your test cases
+
+A `PASS` is only as good as your cases. RunProof can break your agent on purpose, one small fault at a time, and suggest inputs that expose the faults your cases miss. Try it from this repository:
 
 ```bash
-runproof compare runproof-demo/baseline.jsonl runproof-demo/shortcut.jsonl --require-complete --max-new-failures 0
+python examples/test_suite/improve_suite.py
 ```
 
-To run this on every pull request, see [evaluation in CI](docs/evaluation.md#in-ci).
+The example starts with one easy case and shows why that is not enough:
+
+| | 1 case | 6 cases |
+|---|---|---|
+| Injected faults caught | 10 of 33 | 21 of 33 |
+| A cheaper agent that forgets a rule | `PASS` | `FAIL` |
+
+You decide the right answer for each suggested case. In the example, that review also finds a bug in the current agent. Suggestions use the Python API, because RunProof cannot start your agent by itself.
+
+**Keep a list of reviewed cases**, so that nobody can leave one out unnoticed. This uses the files from step 3. If you broke the agent there, undo that, delete `candidate.jsonl` and run the candidate again first:
+
+```bash
+runproof suite init --runs baseline.jsonl --apply        # every case starts as a draft
+runproof suite approve case-001 --by reviewer-1 --expected '"Status is delivered"' --apply
+runproof suite approve case-002 --by reviewer-1 --expected '"Status is in transit"' --apply
+runproof suite check --runs baseline.jsonl               # broken, outdated, missing or redundant cases
+runproof compare baseline.jsonl candidate.jsonl --cases runproof-cases.json --require-complete --max-new-failures 0
+```
+
+If an approved case has no result, the last command cannot return `PASS`. The list is saved in `runproof-cases.json`. Unlike recorded runs, it **holds the inputs and answers you write**, so use only synthetic or sanitized data. [How it works, and its limits](docs/test-suite-design.md).
+
+### Step 5: Check every pull request
+
+Exit codes make the command work as a CI check. Start from the [GitHub Actions example](examples/ci/downstream-workflow.yml) and read [evaluation in CI](docs/evaluation.md#in-ci).
 
 ## Ask your coding assistant
 
-RunProof includes a skill and a local, read-only MCP server (Python 3.11+). From a checkout, install it into your project's environment and preview the setup:
+You can ask questions instead of running commands. RunProof includes a skill and a local, read-only MCP server (Python 3.11+). In your project's environment:
 
 ```bash
 python -m pip install "/path/to/RunProof[mcp]"
@@ -112,95 +209,63 @@ Restart the assistant and ask:
 
 > Did my change make this agent cheaper without breaking any cases?
 
-| Assistant | Setup | Tested |
+| Assistant | `--host` | Tested |
 |---|---|---|
-| [Claude Code](docs/hosts/claude-code.md) | `--host claude-code` | In real sessions, with a local model |
-| [OpenAI Codex CLI](docs/hosts/codex.md) | `--host codex` | In real sessions, with a local model |
-| [OpenCode](docs/hosts/opencode.md) | `--host opencode` | In real sessions, with a local model |
-| [Gemini CLI](docs/hosts/gemini-cli.md) | `--host gemini-cli` | Connects. No session with a model yet |
-| [Cline](docs/hosts/cline.md) | `--host cline --scope user` | Connects. No session with a model yet |
-| [Cursor](docs/hosts/cursor.md), [Copilot in VS Code](docs/hosts/copilot-vscode.md), [Windsurf](docs/hosts/windsurf.md) | `--host cursor`, `copilot-vscode`, `windsurf` | Experimental: configuration files only |
+| [Claude Code](docs/hosts/claude-code.md) | `claude-code` | Real sessions with a local model |
+| [OpenAI Codex CLI](docs/hosts/codex.md) | `codex` | Real sessions with a local model |
+| [OpenCode](docs/hosts/opencode.md) | `opencode` | Real sessions with a local model |
+| [Gemini CLI](docs/hosts/gemini-cli.md) | `gemini-cli` | Connects. No session with a model yet |
+| [Cline](docs/hosts/cline.md) | `cline --scope user` | Connects. No session with a model yet |
+| [Cursor](docs/hosts/cursor.md) | `cursor` | Experimental: configuration files only |
+| [Copilot in VS Code](docs/hosts/copilot-vscode.md) | `copilot-vscode` | Experimental: configuration files only |
+| [Windsurf](docs/hosts/windsurf.md) | `windsurf` | Experimental: configuration files only |
 
-This is a shortened answer from OpenCode with a local 27B model, about a cheaper version of the [playground](examples/agent-playground/README.md) that gives wrong answers (synthetic data):
+**Privacy:** your assistant may send RunProof's results to its model provider. They hold counts, timings and opaque references, not prompts or case names. [Details](docs/privacy.md#coding-assistants).
 
-> **No — the change is cheaper but fails the gate: 2 previously correct cases now break.**
-> - Cost: USD 0.000696 → 0.000552 (−20.69%)
-> - Correct answers: 12 → 10 of 12 matched cases (−2)
->
-> **Next action:** don't merge; review the 2 newly failing cases
+## Works with
 
-Your assistant may send tool results to its model provider. They hold counts, timings and opaque references, not prompts or case names. [Details](docs/privacy.md#coding-assistants).
-
-## How it works
-
-```mermaid
-flowchart LR
-  A[Your agent] -->|one JSON line per run| B[(.runproof)]
-  B --> C[Find problems]
-  B --> D[Compare versions]
-  C --> E[CLI, HTML, JSON]
-  D --> E
-  C --> F[Local MCP server]
-  D --> F
-  F --> G[Coding assistant]
-```
-
-The CLI, the Python library and the assistant tools call the same functions, so they give the same decision. The core uses only the standard library. [Architecture](docs/architecture.md) follows one trace through every step.
-
-## Evidence
-
-Each result has a command you can run. [VALIDATION_REPORT.md](VALIDATION_REPORT.md) has environments, failures and what was not tested.
-
-| Question | Result | Repeat it |
-|---|---|---|
-| Does it catch a cheap but wrong version? | Yes. The demo's shortcut costs 22.22% less and fails, because 2 of 20 answers became wrong | `runproof demo` |
-| Are recorded tokens right with a real model? | Yes. In 360 runs of a small app on two local models, every count equals a separate log | [lab](docs/local-llm-testing.md) |
-| Can an assistant use it correctly? | A 27B local model made the right decision in 72 of 72 graded attempts and never used RunProof on unrelated requests | [lab](docs/local-llm-testing.md) |
-| Does that hold for every model? | **No.** A 7B local model was right in 42 of 72 and is not recommended | [lab](docs/local-llm-testing.md) |
-| What does recording cost? | 50 µs per run with five spans, on the test machine | `python benchmarks/overhead.py` |
-
-Not known yet: savings in real projects, and behavior on Windows and macOS.
-
-## Integrations
-
-| Works with | Example |
+| Tool | Start here |
 |---|---|
-| Plain Python, asyncio, threads, several processes | [plain_python](examples/plain_python/after.py), [asyncio_agent.py](examples/asyncio_agent.py) |
+| Plain Python | [after.py](examples/plain_python/after.py) |
+| asyncio | [asyncio_agent.py](examples/asyncio_agent.py) |
 | OpenAI Python SDK (token usage) | [openai_usage.py](examples/openai_usage.py) |
 | LangGraph | [langgraph_agent.py](examples/langgraph_agent.py) |
 | OpenTelemetry (OTLP/JSON files) | [mapping table](docs/integrations.md#opentelemetry) |
-| GitHub Actions | [downstream-workflow.yml](examples/ci/downstream-workflow.yml) |
 
-The [agent playground](examples/agent-playground/README.md) is a small app with a real improvement and a real regression.
+For a small app with one real improvement and one real regression, try the [agent playground](examples/agent-playground/README.md).
 
-## Limits
+## Know the limits
 
-- RunProof sees what your code records. It does not trace libraries by itself.
-- You supply the test cases and the check for a correct answer. A pass covers those cases only.
-- Costs come from recorded charges or a price table you provide. There are no built-in prices.
+- RunProof sees only what your code records. It does not trace libraries by itself.
+- A `PASS` covers your test cases only. [Step 4](#step-4-strengthen-your-test-cases) shows how to find missing ones.
+- Searching for new cases can run your agent thousands of times. Use a scripted or local model for that.
+- There are no built-in prices. You record charges or provide a price table.
+- Case and variant labels are stored as you write them. Use labels like `case-001`, never names, emails or prompts.
 - Datasets are read into memory, up to 100,000 runs.
-- Case and variant labels are stored as you write them. Use opaque labels.
+- Savings in real projects, and behavior on Windows and macOS, have not been measured yet.
 
-## Troubleshooting
+## How well is it tested?
 
-Run `runproof check` first. If the help text describes a tool for unattended coding agents, the unrelated PyPI package is installed: uninstall it, then install from this repository. More: [troubleshooting](docs/troubleshooting.md).
+| Question | Result |
+|---|---|
+| Does it catch a cheap but wrong version? | Yes. The demo includes one that costs 22.22% less and gets 2 of 20 answers wrong. It fails |
+| Are recorded token counts right with real models? | Yes. In 360 runs on two local models, every count matched a separate log |
+| Can an assistant use it correctly? | It depends on the model. A 27B local model was right in 72 of 72 graded attempts. A 7B model was right in 42 of 72 and is not recommended |
+| Do the suggested cases find more faults? | Yes, on four small scripted agents we wrote: 91.9% of 188 hidden faults, against 78.6% for random cases and 83.3% for varied ones. For one agent, varied cases did as well. Not yet tested on a production agent |
+| How much time does recording add? | 50 µs per run with five spans, on the test machine |
 
-## Documentation
+To repeat these, see the [validation report](VALIDATION_REPORT.md), the [test case evaluation](docs/test-suite-design.md#10-results) and [local LLM testing](docs/local-llm-testing.md).
 
-[Quickstart](docs/quickstart.md) · [Diagnostics](docs/diagnostics.md) · [Evaluation](docs/evaluation.md) · [Integrations](docs/integrations.md) · [Assistants](docs/hosts/README.md) · [MCP server](docs/mcp.md) · [Privacy](docs/privacy.md) · [Architecture](docs/architecture.md) · [Local LLM testing](docs/local-llm-testing.md) · [Changelog](CHANGELOG.md)
+## Something not working?
 
-Coding agents should read [AGENTS.md](AGENTS.md).
+- Run `runproof check` first.
+- If `runproof --help` describes a tool for unattended coding agents, you have the unrelated PyPI package. Uninstall it, then install from this repository.
+- For anything else, see [troubleshooting](docs/troubleshooting.md).
 
-## Website
+## Learn more
 
-The project page is in [website/](website/README.md). It is static and needs only Python. From the repository root:
+- **Using it:** [Quickstart](docs/quickstart.md) · [Diagnostics](docs/diagnostics.md) · [Evaluation](docs/evaluation.md) · [Better test cases](docs/test-suite-design.md) · [Integrations](docs/integrations.md) · [Assistants](docs/hosts/README.md) · [MCP server](docs/mcp.md)
+- **How it works:** [Architecture](docs/architecture.md) · [Privacy](docs/privacy.md) · [Changelog](CHANGELOG.md)
+- **Working on RunProof:** [Contributing](CONTRIBUTING.md) · [Website](website/README.md) · [AGENTS.md](AGENTS.md) for coding agents · [Security](SECURITY.md) for vulnerabilities
 
-```bash
-python3 -m http.server 4321 --bind 127.0.0.1 --directory website
-```
-
-Open <http://127.0.0.1:4321/>. If the repository is on another machine, see [open it from another machine](website/README.md#open-it-from-another-machine).
-
-## Contributing and license
-
-See [CONTRIBUTING.md](CONTRIBUTING.md), and [SECURITY.md](SECURITY.md) for vulnerabilities. Licensed under the [Apache License 2.0](LICENSE).
+Licensed under the [Apache License 2.0](LICENSE).

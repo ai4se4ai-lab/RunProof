@@ -16,24 +16,25 @@ from .analysis.detectors import Context, Thresholds, run_rules
 from .analysis.pricing import PriceTable, parse_price_table
 from .domain.records import RunRecord, encode_run
 from .domain.results import Comparison, DataIssue, Report
-from .errors import DataError
+from .errors import ConfigurationError, DataError
 from .evaluation.compare import DEFAULT_SEED, Cohort, compare_runs
 from .evaluation.manifest import Manifest, compare_manifests, parse_manifest
 from .evaluation.policy import GatePolicy, parse_policy
 from .storage.reader import Dataset, load_json, open_regular, read_dataset
+from .suite.register import MAX_REGISTER_BYTES, Register, parse_register, register_problems
 
 Source = Union[str, "os.PathLike[str]", Dataset, Iterable[RunRecord]]
 MAX_CONFIG_BYTES = 1_048_576
 
 
-def _read_small(path: Path) -> bytes:
-    with open_regular(path, MAX_CONFIG_BYTES) as handle:
-        return handle.read(MAX_CONFIG_BYTES + 1)
+def _read_small(path: Path, limit: int = MAX_CONFIG_BYTES) -> bytes:
+    with open_regular(path, limit) as handle:
+        return handle.read(limit + 1)
 
 
-def _load_document(path: Path, what: str) -> object:
+def _load_document(path: Path, what: str, limit: int = MAX_CONFIG_BYTES) -> object:
     try:
-        return load_json(_read_small(path))
+        return load_json(_read_small(path, limit))
     except DataError as exc:
         raise DataError(f"{what}: {exc}") from None
     except (ValueError, RecursionError):
@@ -47,6 +48,25 @@ def load_prices(path: str | os.PathLike[str]) -> PriceTable:
 
 def load_policy(path: str | os.PathLike[str]) -> GatePolicy:
     return parse_policy(_load_document(Path(path), "gate policy"))
+
+
+def load_cases(path: str | os.PathLike[str]) -> Register:
+    """Read a case register."""
+    return parse_register(_load_document(Path(path), "case register", MAX_REGISTER_BYTES))
+
+
+def _unproven_cases(register: Register, sides: Sequence[tuple[str, Dataset, str | None]]) -> list[str]:
+    """Active cases without an evaluated, complete run. Counts only, because case IDs can say too much."""
+    problems = []
+    for side, dataset, variant in sides:
+        judged = {
+            r.case_id
+            for r in dataset.runs
+            if r.quality is not None and r.complete and (variant is None or r.variant == variant)
+        }
+        if missing := sum(c.case_id not in judged for c in register.active):
+            problems.append(f"{missing} of {len(register.active)} active cases have no evaluated run in the {side}.")
+    return problems
 
 
 def load_source(source: Source, *, strict: bool = False) -> Dataset:
@@ -156,11 +176,17 @@ def compare(
     reprice: bool = False,
     seed: int = DEFAULT_SEED,
     strict: bool | None = None,
+    cases: Register | None = None,
+    base_cases: Register | None = None,
 ) -> Comparison:
     """Pair two variants by project, case and repetition, and apply the gates in ``policy``.
 
     Unreadable lines raise ``DataError`` whenever a gate is active, unless ``strict=False`` is explicit.
+    With ``cases``, every active case must have run on both sides. ``base_cases`` is the register before the change, and
+    shows cases that disappeared. Such a problem gives insufficient evidence, but never hides a new failure.
     """
+    if base_cases is not None and cases is None:
+        raise ConfigurationError("base_cases needs cases")
     strict = bool(policy and policy.active) if strict is None else strict
     left, right = load_source(baseline, strict=strict), load_source(candidate, strict=strict)
     left_manifest, right_manifest = find_manifest(left), find_manifest(right)
@@ -185,6 +211,11 @@ def compare(
         confounders=confounders,
         intervention=intervention,
     )
+    if cases is not None:
+        sides = (("baseline", left, baseline_variant), ("candidate", right, candidate_variant))
+        unproven = (*register_problems(cases, base_cases), *_unproven_cases(cases, sides))
+        if unproven:
+            result = replace(result, problems=(*result.problems, *unproven), decision="insufficient_evidence")
     skipped = len(left.issues) + len(right.issues)
     if skipped:
         note = f"{skipped} unreadable lines were skipped, so cases may be missing."

@@ -29,7 +29,7 @@ from ..reporting.format import quote
 from ..reporting.html import comparison_html, report_html
 from ..reporting.serialize import to_json
 from ..reporting.terminal import comparison_text, headline, inspect_text, report_text
-from ..services import analyze, compare, load_policy, load_prices, manifest_template
+from ..services import analyze, compare, load_cases, load_policy, load_prices, manifest_template
 from ..storage.files import atomic_write
 from ..storage.jsonl import JsonlSink
 from ..storage.reader import open_regular, read_dataset
@@ -137,6 +137,8 @@ def cmd_compare(args: argparse.Namespace) -> int:
         reprice=args.reprice,
         seed=args.seed,
         strict=True if args.strict else None,
+        cases=load_cases(args.cases) if args.cases else None,
+        base_cases=load_cases(args.base_cases) if args.base_cases else None,
     )
     _emit(args, result)
     return result.exit_code
@@ -282,6 +284,8 @@ def build_parser() -> argparse.ArgumentParser:
     comparison.add_argument(
         "--min-cost-reduction", type=float, metavar="FRACTION", help="0 to 1; 0.10 means at least 10%% cheaper"
     )
+    comparison.add_argument("--cases", metavar="PATH", help="case register; every active case must have run")
+    comparison.add_argument("--base-cases", metavar="PATH", help="the register before the change, to notice lost cases")
     comparison.add_argument("--baseline-variant", metavar="LABEL", help="select one variant from a mixed file")
     comparison.add_argument("--candidate-variant", metavar="LABEL")
     comparison.add_argument("--seed", type=int, default=DEFAULT_SEED, help="bootstrap seed")
@@ -313,8 +317,10 @@ def build_parser() -> argparse.ArgumentParser:
     otlp.add_argument("--variant", metavar="LABEL")
 
     from .agent import add_agent_commands
+    from .suite import add_suite_commands
 
     add_agent_commands(commands, common)
+    add_suite_commands(commands, common)
     return parser
 
 

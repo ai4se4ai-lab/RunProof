@@ -25,6 +25,7 @@ flowchart LR
 | `storage` | Sinks, atomic files, strict reader | `domain` |
 | `analysis` | Totals, prices, rules | `domain` |
 | `evaluation` | Pairing, deltas, intervals, gates, manifests | `domain`, `analysis` |
+| `suite` | Case register, injected faults, suggestions, health, order | `domain`, `storage` |
 | `reporting` | Terminal, JSON and HTML from one result object | `domain`, `analysis` |
 | `adapters` | OpenAI, LangGraph, OTLP | `domain`, `capture`, `api` |
 | `agent` | Bounded tool results, opaque handles, redaction | The services above |

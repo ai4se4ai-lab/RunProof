@@ -102,10 +102,13 @@ def test_layout_images_and_accessibility(visit, size, scheme):
     page.evaluate("document.querySelectorAll('img').forEach(i => { i.loading = 'eager' })")
     page.wait_for_function("[...document.images].every(i => i.complete)")
     assert page.evaluate("[...document.images].filter(i => !i.naturalWidth).map(i => i.src)") == []
-    assert page.evaluate("document.fonts.ready.then(() => document.fonts.check('16px Geist'))")
+    page.evaluate("document.fonts.ready.then(() => true)")
+    for font in ("Instrument Sans", "JetBrains Mono", "Newsreader"):
+        assert page.evaluate("name => document.fonts.check(`16px '${name}'`)", font), font
     for tool in range(6):  # content changes with each tab, so check the width for each
         page.locator("#tool-list button").nth(tool).click()
         page.locator("#host-tabs button").nth(tool).click()
+        page.locator("#use-list button").nth(tool % 5).click()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     found = axe.run(page).response["violations"]
     assert [(v["id"], [n["target"] for n in v["nodes"]]) for v in found] == []
@@ -114,16 +117,26 @@ def test_layout_images_and_accessibility(visit, size, scheme):
 @pytest.mark.parametrize("size", ["phone", "desktop"])
 def test_every_page_link_shows_its_section(visit, size):
     page = visit(size, reduced_motion="reduce")
-    for index in range(page.locator('a[href^="#"]:not(.skip)').count()):
-        link = page.locator('a[href^="#"]:not(.skip)').nth(index)
+    links = page.locator('a[href^="#"]:not(.skip):visible')
+    assert links.count() >= 4
+
+    def follow(link):
         target = link.get_attribute("href")
         link.click()
         assert page.evaluate("location.hash") == target
         if target != "#main":
-            header = page.locator(".nav").bounding_box()["height"]
+            header = page.locator(".nav").bounding_box()
             heading = page.locator(f"{target} h2").first
             expect(heading).to_be_in_viewport()
-            assert heading.bounding_box()["y"] >= header, target
+            assert heading.bounding_box()["y"] >= header["y"] + header["height"], target
+
+    for index in range(links.count()):
+        follow(links.nth(index))
+    if size == "phone":
+        for index in range(page.locator("#menu a").count()):
+            page.click("#menu-button")
+            follow(page.locator("#menu a").nth(index))
+            expect(page.locator("#menu")).to_be_hidden()
 
 
 def test_skip_link_is_the_first_stop(visit):
@@ -139,22 +152,66 @@ def test_theme_follows_the_system_and_remembers_a_choice(visit):
     page = visit(color_scheme="dark")
     button, background = page.locator("#theme"), "getComputedStyle(document.body).backgroundColor"
     dark = page.evaluate(background)
-    expect(button).to_have_text("Light theme")
+    expect(button).to_have_accessible_name("Use light theme")
     page.emulate_media(color_scheme="light")
-    expect(button).to_have_text("Dark theme")
+    expect(button).to_have_accessible_name("Use dark theme")
     assert page.evaluate(background) != dark
     button.click()
+    expect(button).to_have_accessible_name("Use light theme")  # the change is animated
     assert page.evaluate(background) == dark
     page.reload()
-    expect(button).to_have_text("Light theme")
+    expect(button).to_have_accessible_name("Use light theme")
     assert page.evaluate(background) == dark
 
 
 def test_page_works_when_storage_is_blocked(visit):
     page = visit(script="Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked') } })")
     page.locator("#theme").click()
-    expect(page.locator("#theme")).to_have_text("Light theme")
+    expect(page.locator("#theme")).to_have_accessible_name("Use light theme")
     expect(page.locator("#verdict")).to_have_text("FAIL")
+
+
+def test_every_change_shows_its_recorded_result(visit):
+    page = visit()
+    assert set(DATA["scenarios"]) == {"read", "model", "prompt", "history", "partial"}
+    for key, real in DATA["scenarios"].items():
+        page.click(f"[data-use={key}]")
+        assert page.locator("#use-list [aria-pressed=true]").count() == 1
+        detail = page.locator("#use-detail")
+        expect(detail.locator(".stamp")).to_have_text(VERDICTS[real["decision"]])
+        assert detail.locator(".cells i").count() == 12
+        assert detail.locator(".cells .no").count() == len(real["failing"])
+        assert detail.locator(".cells .gone").count() == len(real["missing"])
+        for case in (*real["failing"], *real["missing"]):
+            expect(detail.locator(".count")).to_contain_text(case)
+        expect(detail.locator(".nums")).to_contain_text(f"{real['metrics']['input_tokens'][1]:,}")
+
+
+@pytest.mark.parametrize(("name", "steps"), [("trial", 6), ("cache", 6), ("suite", 6), ("session", 10)])
+def test_players_step_through_and_play(visit, name, steps):
+    page = visit(reduced_motion="reduce")
+    player = page.locator(f"#{name}")
+    button = {text: player.get_by_role("button", name=text, exact=True) for text in ("Play", "Pause", "Back", "Next")}
+    player.scroll_into_view_if_needed()
+    page.wait_for_timeout(200)
+    expect(player.locator(".count")).to_have_text(f"{steps} of {steps}")  # nothing starts by itself
+    assert player.locator(".later").count() == 0
+    expect(button["Next"]).to_be_disabled()
+    for step in range(steps - 1, 0, -1):
+        button["Back"].click()
+        expect(player.locator(".count")).to_have_text(f"{step} of {steps}")
+        expect(player.locator(f"[data-at='{step + 1}']").first).to_be_hidden()
+    expect(button["Back"]).to_be_disabled()
+    button["Play"].click()
+    expect(player.locator(".count")).to_have_text(f"2 of {steps}")
+    button["Pause"].click()
+    expect(button["Play"]).to_be_visible()
+
+
+def test_players_start_in_view(visit):
+    page = visit()
+    page.locator("#cache").scroll_into_view_if_needed()
+    expect(page.locator("#cache").get_by_role("button", name="Pause")).to_be_visible()
 
 
 def test_gate_lab_shows_every_recorded_decision(visit):
@@ -287,8 +344,8 @@ def test_copy_says_so_when_the_browser_blocks_it(visit):
 def test_animations_play_pause_and_stop_out_of_view(visit):
     page = visit()
     figures = page.locator(".motion")
-    assert figures.count() == 4
-    for index in range(4):
+    assert figures.count() == 2
+    for index in range(2):
         figure = figures.nth(index)
         image, button = figure.locator("img"), figure.locator(".motion-toggle")
         figure.scroll_into_view_if_needed()
@@ -349,13 +406,24 @@ def test_questions_open_and_the_report_opens(visit):
         expect(item.locator("p")).to_be_hidden()
         item.locator("summary").press("Enter")
         expect(item.locator("p")).to_be_visible()
-    page.click(".shot")
+    page.click(".shot:visible")
     page.wait_for_url("**/assets/report.png")
 
 
 def test_page_is_readable_without_javascript(visit):
     page = visit(java_script_enabled=False, clipboard=False)
-    for target in ("#why", "#gate", "#start", "#host-setup", "#tools", "#benefits"):
+    for target in (
+        "#why",
+        "#uses",
+        "#cache .bad.card",
+        "#gate",
+        "#suite .stamp.fail",
+        "#session .good .msg",
+        "#start",
+        "#host-setup",
+        "#tools",
+        "#benefits",
+    ):
         expect(page.locator(target)).to_be_visible()
     for name in ("setup", "discover", "compare"):
         assert name in page.text_content("#assistants") + page.text_content("#tools")

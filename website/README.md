@@ -39,12 +39,14 @@ Open `http://SERVER_ADDRESS:4321/`. Browsers block one-click copying on plain HT
 
 | File | Made by | Content |
 |---|---|---|
-| `data.js` | `tools/capture.py` | Every decision in the gate lab, and one session with the real MCP server |
+| `data.js` | `tools/capture.py` | Every decision in the gate lab, the five everyday changes, and replies from the real MCP server |
+| The five changes in `data.js` | `tools/scenarios.py`, run by `capture.py` | Scripted agents. RunProof's decisions, counts and findings are real |
 | `tools/capture.json` | `tools/capture.py` | Terminal output used in the animations |
 | `assets/*.gif` and their `.png` stills, `assets/social.png` | `tools/media.py` | Animations of that output, shortened and with edited timing |
-| `assets/report.png` | by hand | Screenshot of the HTML report for the demo's shortcut |
+| `assets/report.png`, `assets/report-dark.png` | by hand | Screenshots of the HTML report for the demo's shortcut, 750 by 845 at double resolution |
+| `assets/icons.svg` | `tools/icons.py` | Every icon, in one file |
 
-The assistant's answer in `assistant.gif` is shortened from the OpenCode session in the main README. The parcel animation uses values from `examples/agent-playground/cases.json`.
+Some text is written by hand, and the page says so: the code diffs and lessons in the five changes, the conversation around the recorded decisions in the session diagram, and the wording of the question and answers in the hero diagram. The hero diagram shows `case-011` of the built-in demo, and a test checks it against the demo. The test case diagram shows the output of `examples/test_suite/improve_suite.py`, and its chart shows `devtools/suite_lab/round2.json`. A test checks both. The parcel story uses values from `examples/agent-playground/cases.json`.
 
 After a change to RunProof's output:
 
@@ -54,13 +56,13 @@ python website/tools/media.py                          # needs Pillow, fontTools
 python -m pytest tests/integration/test_website.py
 ```
 
-Then open `report.html`, take a new screenshot if it changed, and delete the file.
+Then open `report.html`, take new light and dark screenshots if it changed, and delete the file.
 
 Measured results come from [VALIDATION_REPORT.md](../VALIDATION_REPORT.md), and assistant facts from the [host guides](../docs/hosts/README.md). Change them there first. Published studies are linked next to each claim.
 
 ## Test in a browser
 
-`tests/integration/test_website_browser.py` uses every feature in Chromium with Playwright: all 27 gate decisions, each assistant and tool, copy buttons, animations, calculator, themes, keyboard use, four screen sizes and an accessibility check. It starts its own server.
+`tests/integration/test_website_browser.py` uses every feature in Chromium with Playwright: all 27 gate decisions, the five changes, step-by-step diagrams, each assistant and tool, copy buttons, animations, calculator, themes, keyboard use, four screen sizes and an accessibility check. It starts its own server.
 
 ```bash
 python -m pip install playwright axe-playwright-python
@@ -79,6 +81,10 @@ Without Playwright or Chromium the tests are skipped, also in CI. A skip is not 
 
 The address will be `https://ai4se4ai-lab.github.io/RunProof/`. If you use another one, change `og:image` in `index.html`.
 
-## Fonts
+## Design
 
-Geist and Geist Mono, under the [SIL Open Font License](assets/fonts/LICENSE.txt).
+Colors and fonts follow [majidbabaei.com](https://majidbabaei.com), in light and dark. They are variables at the top of `styles.css`: teal means right, rose means broken, ochre means unknown, and orange is the brand color. Text next to each color says the same thing.
+
+- **Fonts:** Newsreader, Instrument Sans and JetBrains Mono, under the [SIL Open Font License](assets/fonts/LICENSE.txt).
+- **Icons:** Phosphor Icons and, for the assistants, Simple Icons. See [the licenses](assets/ICONS.txt).
+- **Motion:** diagrams and animations play once in view. With reduced motion, nothing starts by itself.

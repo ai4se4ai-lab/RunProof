@@ -20,6 +20,8 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
+import scenarios
+
 SITE = Path(__file__).resolve().parent.parent
 ROOT = SITE.parent
 DEMO = "runproof-demo"
@@ -71,8 +73,30 @@ def cases(cwd: Path) -> dict[str, list[bool]]:
     return table
 
 
-async def tools(project: Path) -> list[dict[str, Any]]:
-    """One real session with the stdio server: the playground's baseline and its wrong shortcut."""
+def everyday(cwd: Path) -> dict[str, Any]:
+    """What the page shows for each everyday change. Timings are left out: they differ on every machine."""
+    shown = {}
+    for key, result in scenarios.record(cwd / "scenarios", run).items():
+        compared = result["compare"]
+        findings = [f for f in result["report"]["findings"] if f["rule_id"] != "D007"]
+        shown[key] = {
+            "decision": compared["decision"],
+            "exit": result["exit"],
+            "metrics": {
+                m["name"]: [m["baseline"], m["candidate"], m["relative_reduction"]]
+                for m in compared["metrics"]
+                if m["name"] in ("tool_calls", "input_tokens", "cost")
+            },
+            "failing": [r["key"]["case_id"] for r in compared["quality"]["regressions"]],
+            "missing": [e["key"]["case_id"] for e in compared["excluded"]],
+            "finding": [findings[0]["title"], findings[0]["summary"]] if findings else None,
+            "gates": [{k: g[k] for k in ("name", "status", "reason")} for g in compared["gates"]],
+        }
+    return shown
+
+
+async def tools(project: Path, *, compare_only: bool = False) -> list[dict[str, Any]]:
+    """One real session with the stdio server: the playground's baseline and another version."""
     from mcp import ClientSession, StdioServerParameters
     from mcp.client.stdio import stdio_client
 
@@ -90,6 +114,10 @@ async def tools(project: Path) -> list[dict[str, Any]]:
             log.append({"tool": name, "arguments": arguments, "result": body})
             return body
 
+        if compare_only:
+            pair = (await call("runproof_discover"))["data"]["pairs"][0]
+            await call("runproof_compare", baseline=pair["baseline"], candidate=pair["candidate"])
+            return log
         await call("runproof_demo")
         found = await call("runproof_discover")
         pair = found["data"]["pairs"][0]
@@ -105,7 +133,7 @@ def capture() -> dict[str, Any]:
     with tempfile.TemporaryDirectory() as folder:
         cwd = Path(folder).resolve()
         run("demo", cwd=cwd)
-        data: dict[str, Any] = {"outcomes": outcomes(cwd), "cases": cases(cwd)}
+        data: dict[str, Any] = {"outcomes": outcomes(cwd), "cases": cases(cwd), "scenarios": everyday(cwd)}
         gates = ("--require-complete", "--max-new-failures", "0")
         data["terminal"] = {
             name: run("compare", f"{DEMO}/baseline.jsonl", f"{DEMO}/{name}.jsonl", *gates, cwd=cwd)[0]
@@ -114,11 +142,15 @@ def capture() -> dict[str, Any]:
         html = [f"{DEMO}/baseline.jsonl", f"{DEMO}/shortcut.jsonl", *gates, "--format", "html"]
         data["report"] = run("compare", *html, cwd=cwd)[0]
 
-        project = cwd / "playground"
-        shutil.copytree(ROOT / "examples/agent-playground", project, ignore=shutil.ignore_patterns(".runproof"))
-        for version in ("baseline", "shortcut"):
-            subprocess.run([sys.executable, "app.py", version], cwd=project, check=True, capture_output=True)
-        data["mcp"] = asyncio.run(tools(project))
+        for version in ("shortcut", "candidate"):
+            project = cwd / f"playground-{version}"
+            shutil.copytree(ROOT / "examples/agent-playground", project, ignore=shutil.ignore_patterns(".runproof"))
+            for name in ("baseline", version):
+                subprocess.run([sys.executable, "app.py", name], cwd=project, check=True, capture_output=True)
+            if version == "shortcut":
+                data["mcp"] = asyncio.run(tools(project))
+            else:
+                data["fixed"] = asyncio.run(tools(project, compare_only=True))[-1]
 
         agent = cwd / "my-agent"
         (agent / ".git").mkdir(parents=True)
@@ -132,11 +164,11 @@ def capture() -> dict[str, Any]:
 
 def main() -> None:
     data = capture()
-    page = {key: data[key] for key in ("outcomes", "cases", "mcp")}
+    page = {key: data[key] for key in ("outcomes", "cases", "scenarios", "mcp", "fixed")}
     if "--check" in sys.argv:
         text = (SITE / "data.js").read_text(encoding="utf-8")
         committed = json.loads(text[text.index("{") : text.rindex("}") + 1])
-        if any(committed[key] != page[key] for key in ("outcomes", "cases")):
+        if any(committed[key] != page[key] for key in ("outcomes", "cases", "scenarios")):
             raise SystemExit("website/data.js is out of date. Run: python website/tools/capture.py")
         print("website/data.js matches RunProof")
         return

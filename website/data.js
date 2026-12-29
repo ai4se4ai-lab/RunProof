@@ -592,6 +592,207 @@ window.RUNPROOF = {
    true
   ]
  },
+ "scenarios": {
+  "read": {
+   "decision": "pass",
+   "exit": 0,
+   "metrics": {
+    "tool_calls": [
+     24,
+     12,
+     "0.5"
+    ],
+    "input_tokens": [
+     10620,
+     7980,
+     "0.2485875706214689265536723164"
+    ],
+    "cost": [
+     "0.04338",
+     "0.03546",
+     "0.1825726141078838174273858921"
+    ]
+   },
+   "failing": [],
+   "missing": [],
+   "finding": [
+    "Repeated read",
+    "get_order repeated an identical read in 12 of 12 runs that use it, for 12 extra calls."
+   ],
+   "gates": [
+    {
+     "name": "complete_evidence",
+     "status": "pass",
+     "reason": "every case is matched, complete and evaluated on both sides"
+    },
+    {
+     "name": "max_new_failures",
+     "status": "pass",
+     "reason": "0 newly failing cases, limit 0"
+    }
+   ]
+  },
+  "model": {
+   "decision": "fail",
+   "exit": 1,
+   "metrics": {
+    "tool_calls": [
+     12,
+     12,
+     "0"
+    ],
+    "input_tokens": [
+     7980,
+     7980,
+     "0"
+    ],
+    "cost": [
+     "0.03546",
+     "0.007092",
+     "0.8"
+    ]
+   },
+   "failing": [
+    "case-004",
+    "case-009",
+    "case-011"
+   ],
+   "missing": [],
+   "finding": null,
+   "gates": [
+    {
+     "name": "complete_evidence",
+     "status": "pass",
+     "reason": "every case is matched, complete and evaluated on both sides"
+    },
+    {
+     "name": "max_new_failures",
+     "status": "fail",
+     "reason": "3 newly failing cases, limit 0"
+    }
+   ]
+  },
+  "prompt": {
+   "decision": "fail",
+   "exit": 1,
+   "metrics": {
+    "tool_calls": [
+     12,
+     12,
+     "0"
+    ],
+    "input_tokens": [
+     13980,
+     7980,
+     "0.4291845493562231759656652361"
+    ],
+    "cost": [
+     "0.05346",
+     "0.03546",
+     "0.3367003367003367003367003367"
+    ]
+   },
+   "failing": [
+    "case-007"
+   ],
+   "missing": [],
+   "finding": null,
+   "gates": [
+    {
+     "name": "complete_evidence",
+     "status": "pass",
+     "reason": "every case is matched, complete and evaluated on both sides"
+    },
+    {
+     "name": "max_new_failures",
+     "status": "fail",
+     "reason": "1 newly failing cases, limit 0"
+    }
+   ]
+  },
+  "history": {
+   "decision": "pass",
+   "exit": 0,
+   "metrics": {
+    "tool_calls": [
+     12,
+     12,
+     "0"
+    ],
+    "input_tokens": [
+     15000,
+     7980,
+     "0.468"
+    ],
+    "cost": [
+     "0.05652",
+     "0.03546",
+     "0.3726114649681528662420382166"
+    ]
+   },
+   "failing": [],
+   "missing": [],
+   "finding": [
+    "Input growth",
+    "write_reply on scripted-large used more than 2 times the median input in 2 of 12 calls."
+   ],
+   "gates": [
+    {
+     "name": "complete_evidence",
+     "status": "pass",
+     "reason": "every case is matched, complete and evaluated on both sides"
+    },
+    {
+     "name": "max_new_failures",
+     "status": "pass",
+     "reason": "0 newly failing cases, limit 0"
+    }
+   ]
+  },
+  "partial": {
+   "decision": "insufficient_evidence",
+   "exit": 3,
+   "metrics": {
+    "tool_calls": [
+     18,
+     9,
+     "0.5"
+    ],
+    "input_tokens": [
+     7830,
+     5850,
+     "0.2528735632183908045977011494"
+    ],
+    "cost": [
+     "0.03213",
+     "0.02619",
+     "0.1848739495798319327731092437"
+    ]
+   },
+   "failing": [],
+   "missing": [
+    "case-010",
+    "case-011",
+    "case-012"
+   ],
+   "finding": [
+    "Repeated read",
+    "get_order repeated an identical read in 12 of 12 runs that use it, for 12 extra calls."
+   ],
+   "gates": [
+    {
+     "name": "complete_evidence",
+     "status": "insufficient_evidence",
+     "reason": "3 cases are unmatched or incomplete"
+    },
+    {
+     "name": "max_new_failures",
+     "status": "insufficient_evidence",
+     "reason": "3 cases are unmatched or incomplete"
+    }
+   ]
+  }
+ },
  "mcp": [
   {
    "tool": "runproof_demo",
@@ -675,23 +876,23 @@ window.RUNPROOF = {
      },
      {
       "name": "wall_median",
-      "baseline": 48704,
-      "candidate": 37521,
-      "delta": -11183,
-      "reduction_percent": 22.9612,
+      "baseline": 25296,
+      "candidate": 16768,
+      "delta": -8528,
+      "reduction_percent": 33.7128,
       "unit": "ns",
       "basis": "observed",
-      "display": "Run time, median: 48.70 us -> 37.52 us, -11.18 us (22.96% less)"
+      "display": "Run time, median: 25.30 us -> 16.77 us, -8.53 us (33.71% less)"
      },
      {
       "name": "wall_p95",
-      "baseline": 81712,
-      "candidate": 44048,
-      "delta": -37664,
-      "reduction_percent": 46.0936,
+      "baseline": 37216,
+      "candidate": 47696,
+      "delta": 10480,
+      "reduction_percent": -28.1599,
       "unit": "ns",
       "basis": "observed",
-      "display": "Run time, p95: 81.71 us -> 44.05 us, -37.66 us (46.09% less)"
+      "display": "Run time, p95: 37.22 us -> 47.70 us, +10.48 us (28.16% more)"
      }
     ],
     "coverage": {
@@ -707,7 +908,7 @@ window.RUNPROOF = {
     ],
     "evidence_refs": [],
     "next_action": "To check your own agent, select two matched trace sets.",
-    "result": "rs_44a7d7f5db0b1bec",
+    "result": "rs_d62688b5687939dd",
     "data": {
      "gates": [
       {
@@ -761,12 +962,12 @@ window.RUNPROOF = {
      "Labels that might be sensitive are replaced by placeholders."
     ],
     "evidence_refs": [],
-    "next_action": "Call runproof_compare with baseline ds_bdd3b1fc9c6cae13 and candidate ds_d5794daf3ccb829a.",
+    "next_action": "Call runproof_compare with baseline ds_6fc3fb9efdc4b699 and candidate ds_3ec36671da9adc60.",
     "result": null,
     "data": {
      "datasets": [
       {
-       "dataset": "ds_bdd3b1fc9c6cae13",
+       "dataset": "ds_6fc3fb9efdc4b699",
        "project": "project-1",
        "variant": "baseline",
        "runs": 12,
@@ -777,7 +978,7 @@ window.RUNPROOF = {
        "skipped_lines": 0
       },
       {
-       "dataset": "ds_d5794daf3ccb829a",
+       "dataset": "ds_3ec36671da9adc60",
        "project": "project-1",
        "variant": "shortcut",
        "runs": 12,
@@ -790,8 +991,8 @@ window.RUNPROOF = {
      ],
      "pairs": [
       {
-       "baseline": "ds_bdd3b1fc9c6cae13",
-       "candidate": "ds_d5794daf3ccb829a",
+       "baseline": "ds_6fc3fb9efdc4b699",
+       "candidate": "ds_3ec36671da9adc60",
        "shared_cases": 12,
        "order": "from_labels"
       }
@@ -803,7 +1004,7 @@ window.RUNPROOF = {
   {
    "tool": "runproof_analyze",
    "arguments": {
-    "dataset": "ds_bdd3b1fc9c6cae13"
+    "dataset": "ds_6fc3fb9efdc4b699"
    },
    "result": {
     "schema_version": "1.0",
@@ -877,17 +1078,17 @@ window.RUNPROOF = {
      },
      {
       "name": "wall_median",
-      "value": 18256,
+      "value": 18048,
       "unit": "ns",
       "basis": "observed",
-      "display": "Run time, median: 18.26 us"
+      "display": "Run time, median: 18.05 us"
      },
      {
       "name": "wall_p95",
-      "value": 64288,
+      "value": 50608,
       "unit": "ns",
       "basis": "observed",
-      "display": "Run time, p95: 64.29 us"
+      "display": "Run time, p95: 50.61 us"
      }
     ],
     "coverage": {
@@ -906,7 +1107,7 @@ window.RUNPROOF = {
      "F1"
     ],
     "next_action": "Report the finding now, with this suggestion. Hypothesis: reuse the first result within the same run, only if freshness, tenant and authorization rules allow it. Never share it across runs.",
-    "result": "rs_1a8e81d227f77697",
+    "result": "rs_35176b6c12a0b14c",
     "data": {
      "findings": [
       {
@@ -929,10 +1130,10 @@ window.RUNPROOF = {
         },
         {
          "name": "extra_duration",
-         "value": 11824,
+         "value": 11728,
          "unit": "ns",
          "basis": "observed",
-         "display": "Cumulative time in extra calls: 11.82 us"
+         "display": "Cumulative time in extra calls: 11.73 us"
         }
        ],
        "limitation": "A repeated read is not proof of waste. The second read may be needed if the data can change during a run.",
@@ -946,8 +1147,8 @@ window.RUNPROOF = {
   {
    "tool": "runproof_compare",
    "arguments": {
-    "baseline": "ds_bdd3b1fc9c6cae13",
-    "candidate": "ds_d5794daf3ccb829a"
+    "baseline": "ds_6fc3fb9efdc4b699",
+    "candidate": "ds_3ec36671da9adc60"
    },
    "result": {
     "schema_version": "1.0",
@@ -1028,23 +1229,23 @@ window.RUNPROOF = {
      },
      {
       "name": "wall_median",
-      "baseline": 18256,
-      "candidate": 13984,
-      "delta": -4272,
-      "reduction_percent": 23.4005,
+      "baseline": 18048,
+      "candidate": 13760,
+      "delta": -4288,
+      "reduction_percent": 23.7589,
       "unit": "ns",
       "basis": "observed",
-      "display": "Run time, median: 18.26 us -> 13.98 us, -4.27 us (23.40% less)"
+      "display": "Run time, median: 18.05 us -> 13.76 us, -4.29 us (23.76% less)"
      },
      {
       "name": "wall_p95",
-      "baseline": 64288,
-      "candidate": 62128,
-      "delta": -2160,
-      "reduction_percent": 3.3599,
+      "baseline": 50608,
+      "candidate": 48256,
+      "delta": -2352,
+      "reduction_percent": 4.6475,
       "unit": "ns",
       "basis": "observed",
-      "display": "Run time, p95: 64.29 us -> 62.13 us, -2.16 us (3.36% less)"
+      "display": "Run time, p95: 50.61 us -> 48.26 us, -2.35 us (4.65% less)"
      }
     ],
     "coverage": {
@@ -1059,11 +1260,11 @@ window.RUNPROOF = {
      "Run times are observed on one machine and are not used in any decision."
     ],
     "evidence_refs": [
-     "case-f523e766",
-     "case-8454dc03"
+     "case-ef15f091",
+     "case-8865de57"
     ],
     "next_action": "Tell the developer that the check fails, and to review these cases before merging. Use runproof_evidence only if they want details of one case.",
-    "result": "rs_a18adf47d0759e0b",
+    "result": "rs_e3673b2e61ca98d0",
     "data": {
      "gates": [
       {
@@ -1086,10 +1287,10 @@ window.RUNPROOF = {
      "newly_failing_cases": 2,
      "regressions": [
       {
-       "reference": "case-f523e766"
+       "reference": "case-ef15f091"
       },
       {
-       "reference": "case-8454dc03"
+       "reference": "case-8865de57"
       }
      ],
      "newly_passing_pairs": 0,
@@ -1107,15 +1308,15 @@ window.RUNPROOF = {
   {
    "tool": "runproof_evidence",
    "arguments": {
-    "result": "rs_a18adf47d0759e0b",
-    "reference": "case-f523e766"
+    "result": "rs_e3673b2e61ca98d0",
+    "reference": "case-ef15f091"
    },
    "result": {
     "schema_version": "1.0",
     "status": "ok",
     "source_kind": "synthetic",
     "decision": "descriptive_only",
-    "summary": "Evidence for case-f523e766. 2 recorded runs.",
+    "summary": "Evidence for case-ef15f091. 2 recorded runs.",
     "metrics": [],
     "coverage": {
      "runs_shown": 2
@@ -1124,7 +1325,7 @@ window.RUNPROOF = {
      "Records hold names, timings and counters. Inputs and outputs were never collected."
     ],
     "evidence_refs": [
-     "case-f523e766"
+     "case-ef15f091"
     ],
     "next_action": "Reproduce the case locally to see its inputs and outputs.",
     "result": null,
@@ -1132,7 +1333,7 @@ window.RUNPROOF = {
      "runs": [
       {
        "side": "baseline",
-       "run": "a3437e8f585f",
+       "run": "013fd521eb73",
        "status": "ok",
        "quality": "passed",
        "spans_total": 3,
@@ -1163,7 +1364,7 @@ window.RUNPROOF = {
       },
       {
        "side": "candidate",
-       "run": "3b27b2d156ac",
+       "run": "29f3da25eb82",
        "status": "ok",
        "quality": "failed",
        "spans_total": 1,
@@ -1209,5 +1410,156 @@ window.RUNPROOF = {
     "truncated": false
    }
   }
- ]
+ ],
+ "fixed": {
+  "tool": "runproof_compare",
+  "arguments": {
+   "baseline": "ds_a053c803ad87c057",
+   "candidate": "ds_c90c1d3f25be5925"
+  },
+  "result": {
+   "schema_version": "1.0",
+   "status": "ok",
+   "source_kind": "synthetic",
+   "decision": "pass",
+   "summary": "The candidate has no newly failing cases in 12 matched cases. Estimated cost fell by 20.69%.",
+   "metrics": [
+    {
+     "name": "quality_passed",
+     "baseline": 12,
+     "candidate": 12,
+     "delta": 0,
+     "reduction_percent": 0.0,
+     "unit": "runs",
+     "basis": "observed",
+     "display": "Correct answers: 12 -> 12, no change"
+    },
+    {
+     "name": "tool_calls",
+     "baseline": 24,
+     "candidate": 12,
+     "delta": -12,
+     "reduction_percent": 50.0,
+     "unit": "calls",
+     "basis": "observed",
+     "display": "Tool calls: 24 -> 12, -12 (50.00% less)"
+    },
+    {
+     "name": "model_calls",
+     "baseline": 12,
+     "candidate": 12,
+     "delta": 0,
+     "reduction_percent": 0.0,
+     "unit": "calls",
+     "basis": "observed",
+     "display": "Model calls: 12 -> 12, no change"
+    },
+    {
+     "name": "input_tokens",
+     "baseline": 252,
+     "candidate": 180,
+     "delta": -72,
+     "reduction_percent": 28.5714,
+     "unit": "tokens",
+     "basis": "observed",
+     "display": "Input tokens: 252 -> 180, -72 (28.57% less)"
+    },
+    {
+     "name": "output_tokens",
+     "baseline": 24,
+     "candidate": 24,
+     "delta": 0,
+     "reduction_percent": 0.0,
+     "unit": "tokens",
+     "basis": "observed",
+     "display": "Output tokens: 24 -> 24, no change"
+    },
+    {
+     "name": "cost",
+     "baseline": "0.000696",
+     "candidate": "0.000552",
+     "delta": "-0.000144",
+     "reduction_percent": 20.6897,
+     "unit": "USD",
+     "basis": "estimated",
+     "display": "Total cost: USD 0.000696 -> USD 0.000552, USD -0.000144 (20.69% less)"
+    },
+    {
+     "name": "errors",
+     "baseline": 0,
+     "candidate": 0,
+     "delta": 0,
+     "reduction_percent": null,
+     "unit": "runs",
+     "basis": "observed",
+     "display": "Runs that raised: 0 -> 0, no change"
+    },
+    {
+     "name": "wall_median",
+     "baseline": 18592,
+     "candidate": 13776,
+     "delta": -4816,
+     "reduction_percent": 25.9036,
+     "unit": "ns",
+     "basis": "observed",
+     "display": "Run time, median: 18.59 us -> 13.78 us, -4.82 us (25.90% less)"
+    },
+    {
+     "name": "wall_p95",
+     "baseline": 54272,
+     "candidate": 43984,
+     "delta": -10288,
+     "reduction_percent": 18.9564,
+     "unit": "ns",
+     "basis": "observed",
+     "display": "Run time, p95: 54.27 us -> 43.98 us, -10.29 us (18.96% less)"
+    }
+   ],
+   "coverage": {
+    "matched_pairs": 12,
+    "matched_cases": 12,
+    "excluded": 0,
+    "evaluated_pairs": 12
+   },
+   "limitations": [
+    "Synthetic data: units, rates and savings are simulated and say nothing about production.",
+    "Equal scores on these cases do not prove that the versions behave the same on others.",
+    "Run times are observed on one machine and are not used in any decision."
+   ],
+   "evidence_refs": [],
+   "next_action": "Report the result now. If the developer wants this check on every change, offer a CI gate.",
+   "result": "rs_ec889245bf5a57f5",
+   "data": {
+    "gates": [
+     {
+      "name": "complete_evidence",
+      "status": "pass",
+      "threshold": null,
+      "observed": 12,
+      "unit": "pairs",
+      "reason": "every case is matched, complete and evaluated on both sides"
+     },
+     {
+      "name": "max_new_failures",
+      "status": "pass",
+      "threshold": 0,
+      "observed": 0,
+      "unit": "cases",
+      "reason": "0 newly failing cases, limit 0"
+     }
+    ],
+    "newly_failing_cases": 0,
+    "regressions": [],
+    "newly_passing_pairs": 0,
+    "policy_fingerprint": "5d8fa8f89235c6f3",
+    "price_basis": {
+     "currency": "USD",
+     "effective_date": "2026-01-01",
+     "fingerprint": "4c2e0de9038ac6e0",
+     "synthetic": true
+    }
+   },
+   "truncated": false
+  }
+ }
 };

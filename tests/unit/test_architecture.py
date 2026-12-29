@@ -23,6 +23,7 @@ ALLOWED = {
     "analysis": {"domain"},
     "evaluation": {"domain", "analysis"},
     "reporting": {"domain", "analysis"},
+    "suite": {"domain", "storage"},
     "adapters": {"domain", "capture", "api", "config"},
     "hosts": {"agent", "config", "storage", "mcp_server"},
     "mcp_server": {"agent"},
